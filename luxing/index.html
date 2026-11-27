@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="行走专栏：南京与杭州 4 日行程，含逐日安排、住宿、预算与一键导航地图。">
+<meta name="color-scheme" content="dark">
+<title>行走 · 南京与杭州 | 专栏</title>
+<style>
+:root{
+  --ink:#26215c;--text:#2c2c2a;--sub:#5f5e5a;--line:#ddd9cd;
+  --bg:#faf8f2;--card:#fffdf9;--amber:#b45309;--amber-bg:#faeeda;
+  --blue:#185fa5;--blue-bg:#e6f1fb;--teal:#0f6e56;--teal-bg:#e1f5ee;
+  --shadow:0 18px 44px -26px rgba(60,40,10,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);line-height:1.7;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  background-image:
+    radial-gradient(900px 460px at 5% -10%,rgba(240,165,42,.18),transparent 60%),
+    radial-gradient(760px 420px at 100% 0%,rgba(24,95,165,.10),transparent 55%);
+  background-repeat:no-repeat;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+
+/* 顶栏 */
+.top{border-bottom:1px solid var(--line);background:rgba(250,248,242,.82);backdrop-filter:blur(14px);position:sticky;top:0;z-index:20}
+.top__in{display:flex;align-items:center;gap:12px;height:60px;max-width:900px;margin:0 auto;padding:0 20px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14px}
+.mark{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font-size:14px;
+  background:linear-gradient(135deg,#f0a52a,#c2410c);box-shadow:0 8px 18px -10px rgba(194,65,12,.9)}
+.brand small{display:block;font-size:9.5px;letter-spacing:.26em;color:var(--sub);font-weight:600}
+.back{margin-left:auto;font-size:13px;color:var(--amber);padding:6px 11px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+.back:hover{border-color:var(--amber);background:var(--amber-bg)}
+
+/* 头部 */
+.hero{padding:58px 0 12px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:700;letter-spacing:.3em;color:var(--amber);text-transform:uppercase}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--amber);opacity:.6}
+.hero h1{font-size:clamp(30px,5.4vw,46px);line-height:1.15;letter-spacing:-.02em;color:var(--ink);margin-top:18px;font-weight:800}
+.hero .lede{margin-top:16px;max-width:620px;color:var(--sub);font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.meta span{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--amber-bg);color:var(--amber)}
+
+/* 分区标题 */
+.sec-head{display:flex;align-items:baseline;gap:12px;margin:46px 0 16px}
+.sec-head h2{font-size:18px;color:var(--ink);font-weight:700}
+.sec-head em{font-style:normal;font-size:10.5px;letter-spacing:.26em;color:var(--sub);font-weight:600}
+.sec-head .line{flex:1;height:1px;background:var(--line);margin-left:6px}
+
+/* 文章卡片 */
+.articles{display:flex;flex-direction:column;gap:14px}
+.art{
+  display:flex;align-items:flex-start;gap:16px;padding:20px 22px;border-radius:16px;
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+  transition:transform .18s ease,border-color .18s ease;position:relative;overflow:hidden;
+}
+.art::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(#f0a52a,#c2410c);opacity:0;transition:opacity .18s}
+.art:hover{transform:translateY(-3px);border-color:#e3c79b}
+.art:hover::before{opacity:1}
+.art__no{font-size:12px;font-weight:800;color:var(--amber);letter-spacing:.08em;padding-top:3px;flex-shrink:0}
+.art__body{flex:1;min-width:0}
+.art__body h3{font-size:17px;color:var(--ink);font-weight:700;letter-spacing:-.01em}
+.art__body p{font-size:13.5px;color:var(--sub);margin-top:5px}
+.art__tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.art__tags span{font-size:11px;color:var(--sub);background:var(--bg);border:1px solid var(--line);padding:2px 8px;border-radius:999px}
+.art__go{flex-shrink:0;align-self:center;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  background:var(--amber-bg);color:var(--amber);transition:transform .18s}
+.art__go svg{width:15px;height:15px}
+.art:hover .art__go{transform:translateX(3px)}
+
+/* 动线 */
+.timeline{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 22px;box-shadow:var(--shadow)}
+.day{display:flex;gap:16px;padding:16px 0;border-bottom:1px dashed var(--line)}
+.day:last-child{border-bottom:0}
+.day__tag{flex-shrink:0;width:52px;font-size:11px;font-weight:800;color:#fff;background:var(--ink);border-radius:8px;height:22px;display:grid;place-items:center;margin-top:2px}
+.day__body b{display:block;font-size:14px;color:var(--ink)}
+.day__body span{font-size:12.5px;color:var(--sub)}
+.day__body em{font-style:normal;color:var(--blue);font-size:12px;display:block;margin-top:2px}
+
+/* 提示 */
+.tip{margin-top:26px;background:var(--teal-bg);border:1px solid #9ed9c8;border-radius:14px;padding:15px 18px;color:var(--teal);font-size:13.5px}
+.tip b{color:#0b5344}
+
+footer{margin-top:56px;border-top:1px solid var(--line);padding:26px 0 46px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;color:var(--sub);font-size:12.5px}
+footer b{color:var(--ink)}
+footer a{color:var(--blue);border-bottom:1px dashed rgba(24,95,165,.45)}
+
+@media (max-width:560px){
+  .hero{padding-top:44px}
+  .art{padding:18px}
+  .art__go{display:none}
+  .day__tag{width:46px}
+}
+
+/* ---- 与 CYBER NEXUS 主题对齐 ---- */
+:root{
+  --ink:#eaf4ff;--text:#c7d3e4;--sub:#8fa3bd;--line:rgba(255,255,255,.10);
+  --bg:#060913;--card:rgba(13,19,38,.72);
+  --amber:#67e8f9;--amber-bg:rgba(0,242,254,.10);
+  --blue:#7dd3fc;--blue-bg:rgba(0,242,254,.10);
+  --teal:#34f5c5;--teal-bg:rgba(16,185,129,.10);
+  --shadow:0 24px 60px -30px rgba(0,0,0,.9);
+}
+body{
+  color:var(--text);
+  background-image:
+    radial-gradient(900px 460px at 5% -10%,rgba(0,242,254,.14),transparent 60%),
+    radial-gradient(760px 420px at 100% 0%,rgba(123,44,191,.20),transparent 55%);
+}
+.top{background:rgba(6,9,19,.78)}
+.mark{background:linear-gradient(135deg,#00f2fe,#7b2cbf);box-shadow:0 8px 22px -10px rgba(0,242,254,.8);color:#04121a}
+.back{background:rgba(13,19,38,.7);border-color:var(--line);color:#67e8f9}
+.back:hover{border-color:rgba(0,242,254,.6);background:rgba(0,242,254,.10)}
+.hero h1{color:#f2f8ff}
+.art{background:var(--card);border-color:var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.art:hover{border-color:rgba(0,242,254,.4)}
+.art::before{background:linear-gradient(#00f2fe,#7b2cbf)}
+.art__go{background:rgba(0,242,254,.12);color:#67e8f9}
+.timeline{background:var(--card);border-color:var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.day__tag{background:linear-gradient(135deg,#00f2fe,#9d4edd);color:#04121a}
+.tip{background:var(--teal-bg);border-color:rgba(16,185,129,.35);color:#a7f3d0}
+.tip b{color:#d1fae5}
+footer a{color:#67e8f9;border-bottom-color:rgba(0,242,254,.4)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top__in">
+    <a class="brand" href="../">
+      <span class="mark">A</span>
+      <span>aozakining<small>COLUMN 01</small></span>
+    </a>
+    <a class="back" href="../">‹ 返回项目索引</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">Column 01 · Travel</span>
+    <h1>行走 · 南京与杭州</h1>
+    <p class="lede">2026 年国庆的四天三晚：北京出发，南京一晚、杭州两晚，两段高铁加一段夜航。这里放的是这次行程的两份成稿——一份用来提前规划，一份用来出门当天点着走。</p>
+    <div class="meta">
+      <span>2026.10.3 — 10.6</span>
+      <span>北京出发</span>
+      <span>单人自由行</span>
+      <span>4 天 3 晚</span>
+      <span>预算约 ¥3500—3800</span>
+    </div>
+  </section>
+
+  <div class="sec-head"><h2>本期内容</h2><em>ARTICLES</em><span class="line"></span></div>
+  <div class="articles">
+    <a class="art" href="南京杭州4日行程_定稿版.html">
+      <span class="art__no">01</span>
+      <div class="art__body">
+        <h3>南京 + 杭州 4 日行程（定稿版）</h3>
+        <p>逐日时间表、城际班次、住宿下单要点、景点预约规则与预算明细，一页看完整个计划。</p>
+        <div class="art__tags"><span>逐日行程</span><span>住宿</span><span>预算</span><span>预约清单</span></div>
+      </div>
+      <span class="art__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="art" href="南京杭州行程导航图.html">
+      <span class="art__no">02</span>
+      <div class="art__body">
+        <h3>南京 + 杭州 高德导航地图</h3>
+        <p>按天分组的全部点位，点地点名直接唤起高德，点「导航去这里」从当前位置开始规划路线。</p>
+        <div class="art__tags"><span>一键导航</span><span>每日动线</span><span>全部点位</span></div>
+      </div>
+      <span class="art__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+    </a>
+  </div>
+
+  <div class="sec-head"><h2>四天动线</h2><em>OVERVIEW</em><span class="line"></span></div>
+  <div class="timeline">
+    <div class="day">
+      <span class="day__tag">D1</span>
+      <span class="day__body">
+        <b>北京 → 南京 · 总统府 + 秦淮河</b>
+        <span>G43 早班高铁，下午总统府，晚上老门东与画舫夜游</span>
+        <em>宿 南京 · 常府街</em>
+      </span>
+    </div>
+    <div class="day">
+      <span class="day__tag">D2</span>
+      <span class="day__body">
+        <b>南京 → 杭州 · 西湖东线</b>
+        <span>上午朝天宫，中午高铁转场，下午断桥—白堤—孤山，晚上音乐喷泉</span>
+        <em>宿 杭州 · 马市街</em>
+      </span>
+    </div>
+    <div class="day">
+      <span class="day__tag">D3</span>
+      <span class="day__body">
+        <b>灵隐 + 龙井 + 西湖南线</b>
+        <span>清早飞来峰与灵隐寺，法喜寺、龙井村，下午苏堤、雷峰塔看日落</span>
+        <em>宿 杭州 · 马市街</em>
+      </span>
+    </div>
+    <div class="day">
+      <span class="day__tag">D4</span>
+      <span class="day__body">
+        <b>南宋御街 + 大运河 → 返京</b>
+        <span>御街与胡雪岩故居，下午拱宸桥与桥西街区，晚班机回大兴</span>
+        <em>10.7 凌晨到家</em>
+      </span>
+    </div>
+  </div>
+
+  <div class="tip"><b>使用顺序：</b>出发前读「4 日行程（定稿版）」做预约和订房；出门当天打开「高德导航地图」，按 D1—D4 分页点着走。</div>
+
+  <footer>
+    <div><b>行走专栏</b> · 01 期</div>
+    <div><a href="../">返回项目索引</a></div>
+  </footer>
+</main>
+
+</body>
+</html>

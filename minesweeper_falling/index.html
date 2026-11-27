@@ -1,0 +1,471 @@
+<html>
+
+
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="keywords" content="俄罗斯方块, tetris">
+
+<title>俄罗斯方块网页版</title>
+
+
+
+<link href="css.css" rel="stylesheet" type="text/css"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+
+
+
+
+</head>
+
+
+
+<body >
+
+
+
+
+
+<div id="game-border" >
+
+
+
+	<div style="justify-content: center;display: flex;">
+
+	
+
+	    <div id='canvas-box' >
+
+	    <canvas id="bg-layer"></canvas>
+
+	    <canvas id="cube-shadow-layer"></canvas>
+
+	    </div>
+
+
+
+<!--div class="right-bar">
+
+
+
+    
+
+            </div-->
+
+
+
+
+
+	</div>
+
+
+
+    <canvas style="display: none; position: absolute;" id='Cubes'></canvas>
+
+
+
+  
+
+	<div style="display: grid;grid-template-columns: 1fr auto;">
+
+		<div style=" justify-self: center;cursor:default">
+
+	速度<span id='stay'></span>&nbsp;成绩<span id='score'>0</span>
+
+	</div>
+
+	<div style="justify-self: end;">
+
+	<span id="Pause" class="w-button">暂停</span> 
+
+	</div>
+
+	</div>
+
+
+
+	
+
+
+
+</div>
+
+
+
+	    <audio id='clear-sound' preload="auto" style="display: none">
+
+	        <source src="clear2.mp3" type="audio/mpeg" />
+
+	    </audio>
+
+
+
+	    <audio id='lock-sound' preload="auto" style="display: none">
+
+	        <source src="clear3.mp3" type="audio/mpeg" />
+
+	    </audio>
+
+
+
+
+
+<div class="w-border" style="width:300px;" id="u-gameover">
+
+    <div >
+
+        提示
+
+    </div>
+
+   
+
+        <div style="text-align:center;background:rgba(255,255,255,.03);padding:1rem;">
+
+            <span style="font-size:36px;">Game Over</span>
+
+			<br><br>
+
+            <span onclick="ShowStart()" style="cursor: pointer;">[确定]</span>
+
+			<br>
+
+        </div>
+
+    
+
+</div>
+
+
+
+
+
+
+
+
+
+<div id="start">
+
+
+
+<a href="../" id="back-link">返回</a>
+
+
+
+<br><br>
+
+
+
+ 
+
+<div style="padding: 10px 0 20px;">
+
+
+
+	<div id=name>俄罗斯方块</div>
+
+
+
+	<div style="text-align: center;">
+
+
+
+
+
+	初始速度<input id="stay0" type="number" style="width:4rem;" >
+
+	
+
+	<br>
+
+	加速因子<input id="acc0" type="number" style="width:4rem;" > 
+
+<br>
+
+    加速方式<select id=acctype>
+
+<option value=2>等差</option>
+
+<option value=1>等比</option>
+
+</select>
+
+
+
+	<br>
+
+
+
+	<span id="startBtn" onclick="startgame();" >开始</span>   
+
+
+
+<br>按键自定义在下方
+
+<br>
+
+	音效<select id=sound>
+
+<option value=0>关闭</option>
+
+<option value=1>开启</option>
+
+</select>
+
+	</div>
+
+
+
+</div>
+
+</div>
+
+
+
+
+
+
+
+
+
+<div id="more" style="margin-top:2rem">
+
+
+
+
+
+<div style="text-align:center;">
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<div  style="text-align: left;padding:1rem;margin-top:1rem;">
+
+
+
+
+
+开始游戏后，方块条自动掉落。旋转和移动方块条，堆积到合适位置。当一行满格时，即被消除。最后没有腾挪的空间，游戏结束。成绩为消掉的行数。
+
+<br>
+
+初始速度：方块条掉落时在每一行停顿的时间(毫秒数)，数值越大掉落越慢。
+
+<br>
+
+加速因子：每消掉一行，方块条掉落的停顿时间会减少，从而掉落加快。设为0为恒速。
+
+等差方式以恒定幅度加速，停顿时间每次减少固定的毫秒数；
+
+等比方式的停顿时间为上次的（T-A）/T倍，其中初始速度T，加速因子A。每次减少的幅度逐渐缩小。
+
+<br>
+
+数值可以带小数。
+
+
+
+<br><br>
+
+
+
+<b>按键：</b>
+
+<BR><br>
+
+← 左移，按住不放则连续移动
+
+<br>
+
+→ 右移，同上
+
+<br>
+
+↑  <select id=keyup>
+
+<option value=1 >顺时针旋转</option>
+
+<option value=2>快速下落</option>
+
+<option value=3>一键到底</option>
+
+<option value=4>逆时针旋转</option>
+
+<option value=5>翻转180度</option>
+
+</select>
+
+<br>
+
+↓  <select id=keydown>
+
+<option value=1>顺时针旋转</option>
+
+<option value=2 >快速下落</option>
+
+<option value=3>一键到底</option>
+
+<option value=4>逆时针旋转</option>
+
+<option value=5>翻转180度</option>
+
+</select>
+
+<br>
+
+空格  <select id=keyspace>
+
+<option value=1>顺时针旋转</option>
+
+<option value=2>快速下落</option>
+
+<option value=3 >一键到底</option>
+
+<option value=4>逆时针旋转</option>
+
+<option value=5>翻转180度</option>
+
+</select>
+
+<br>
+
+Ctrl  <select id=keyctrl>
+
+<option value=1>顺时针旋转</option>
+
+<option value=2>快速下落</option>
+
+<option value=3>一键到底</option>
+
+<option value=4 >逆时针旋转</option>
+
+<option value=5>翻转180度</option>
+
+</select>
+
+<br>
+
+Z  <select id=keyz>
+
+<option value=1>顺时针旋转</option>
+
+<option value=2>快速下落</option>
+
+<option value=3>一键到底</option>
+
+<option value=4 >逆时针旋转</option>
+
+<option value=5>翻转180度</option>
+
+</select>
+
+
+
+<br>
+
+Esc 暂停/继续
+
+<br>
+
+回车键 开始游戏
+
+
+
+<br>
+
+<br>
+
+<br>
+
+<b>触屏/鼠标：</b>
+
+<br>
+
+<br>点击下落的方块条和它的上下方空白处使其顺时针旋转。
+
+<br>点方块条的左侧向左移动，点右侧向右移动，点住不松则连续移动。
+
+<br>点击方块条阴影及下方使方块条立即到底。
+
+
+
+
+
+
+
+<BR><br><br>
+
+借鉴自 <a target=_blank href=https://www.saolei.games/t.html>他人作品</a>
+
+
+
+<!--BR><BR><br>
+
+俄罗斯方块QQ群：343266994-->
+
+  
+
+
+
+</div>
+
+
+
+
+
+<div  style="color:white;padding:1rem;text-align:center;">
+
+<br>
+
+<hr size="1">
+
+<br><br>
+
+Minesweeper.cn
+
+
+
+<br><br><br>
+
+</div>
+
+</div>
+
+
+
+<script src="fall.1.43.js"></script>
+
+<script>
+
+var Text1="继续",Text2="暂停";
+
+if (window.self !== window.top) {
+  var backLink = document.getElementById('back-link');
+  if (backLink) backLink.style.display = 'none';
+}
+
+</script>
+
+
+
+</body>
+
+</html>

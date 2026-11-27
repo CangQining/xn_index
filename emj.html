@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmojiCipher 256 - Base256 Emoji加密转换器</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00f2fe;
+            --secondary: #7b2cbf;
+            --accent: #ff007f;
+            --success: #10b981;
+            --bg-main: #060913;
+            --bg-card: rgba(13, 19, 38, 0.72);
+            --border: rgba(255, 255, 255, 0.10);
+            --text-main: #e2e8f0;
+            --text-sub: #94a3b8;
+            --shadow: rgba(0, 0, 0, 0.55);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            background-image:
+                radial-gradient(760px 420px at 8% -10%, rgba(0, 242, 254, 0.10), transparent 60%),
+                radial-gradient(720px 420px at 100% 0%, rgba(123, 44, 191, 0.18), transparent 60%);
+            background-repeat: no-repeat;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* 动态渐变背景 */
+        .bg-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            z-index: -1;
+            animation: float 12s infinite ease-in-out;
+            opacity: 0.32;
+        }
+
+        .blob-1 {
+            width: 350px;
+            height: 350px;
+            background: var(--primary);
+            top: -80px;
+            left: -80px;
+        }
+
+        .blob-2 {
+            width: 450px;
+            height: 450px;
+            background: var(--accent);
+            bottom: -120px;
+            right: -120px;
+            animation-delay: -6s;
+        }
+
+        .blob-3 {
+            width: 250px;
+            height: 250px;
+            background: var(--secondary);
+            top: 60%;
+            left: 30%;
+            animation-delay: -3s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-30px) scale(1.1); }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #00f2fe, #c084fc 55%, #ff007f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: var(--text-sub);
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(0, 242, 254, 0.12);
+            border: 1px solid rgba(0, 242, 254, 0.5);
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #a5f3fc;
+            margin-top: 8px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 36px;
+            box-shadow: 0 30px 60px -12px var(--shadow);
+        }
+
+        .io-wrapper {
+            margin-bottom: 24px;
+        }
+
+        .io-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .io-label {
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .io-count {
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            font-weight: 400;
+        }
+
+        .icon-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-sub);
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 4px 8px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .icon-btn:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 140px;
+            max-height: 300px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 16px;
+            color: var(--text-main);
+            font-size: 1rem;
+            line-height: 1.5;
+            resize: vertical;
+            outline: none;
+            transition: all 0.3s ease;
+            font-family: 'Segoe UI', system-ui, monospace;
+        }
+
+        textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(0, 242, 254, 0.16);
+        }
+
+        textarea[readonly] {
+            opacity: 0.9;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            margin: 28px 0;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-encrypt {
+            background: linear-gradient(135deg, #00f2fe, #7b2cbf);
+            color: #04121a;
+            box-shadow: 0 4px 18px rgba(0, 242, 254, 0.28);
+        }
+
+        .btn-encrypt:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(0, 242, 254, 0.45);
+        }
+
+        .btn-encrypt:active {
+            transform: translateY(0);
+        }
+
+        .btn-decrypt {
+            background: linear-gradient(135deg, #ff007f, #7b2cbf);
+            color: white;
+            box-shadow: 0 4px 18px rgba(255, 0, 127, 0.3);
+        }
+
+        .btn-decrypt:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(255, 0, 127, 0.5);
+        }
+
+        .btn-decrypt:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            width: 100%;
+            justify-content: center;
+            padding: 12px;
+            font-size: 0.95rem;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(120px);
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 10px;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 999;
+            font-weight: 500;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--success);
+        }
+
+        .toast.error {
+            border-left: 4px solid #ef4444;
+        }
+
+        @media (max-width: 640px) {
+            h1 {
+                font-size: 2rem;
+            }
+            .card {
+                padding: 24px 20px;
+            }
+            .btn-group {
+                flex-direction: column;
+            }
+            button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景动态元素 -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+
+    <div class="container">
+        <header>
+            <h1>EmojiCipher 256 🔐</h1>
+            <p class="subtitle">告别明文</p>
+            <span class="badge">一起抽象</span>
+        </header>
+
+        <div class="card">
+            <!-- 输入区域 -->
+            <div class="io-wrapper">
+                <div class="io-header">
+                    <label class="io-label">
+                        <span>📝 输入内容</span>
+                        <span class="io-count" id="input-count">字符数：0 | 字节数：0</span>
+                    </label>
+                    <button class="icon-btn" onclick="clearAll()" title="清空全部">✖️</button>
+                </div>
+                <textarea 
+                    id="input-area" 
+                    placeholder="在这里输入你要加密的文字，或是要解密的 Emoji 密文...支持中文、英文、符号、甚至 Emoji 原文加密"
+                ></textarea>
+            </div>
+
+            <!-- 核心操作按钮 -->
+            <div class="btn-group">
+                <button class="btn-encrypt" onclick="handleEncrypt()">
+                    <span>🔒</span> 文字转 Emoji (Base256)
+                </button>
+                <button class="btn-decrypt" onclick="handleDecrypt()">
+                    <span>🔓</span> Emoji 转文字
+                </button>
+            </div>
+
+            <!-- 输出区域 -->
+            <div class="io-wrapper">
+                <div class="io-header">
+                    <label class="io-label">
+                        <span>✨ 输出结果</span>
+                        <span class="io-count" id="output-count">Emoji 数量：0</span>
+                    </label>
+                    <button class="icon-btn" onclick="copyResult()" title="复制结果">📋</button>
+                </div>
+                <textarea id="output-area" readonly placeholder="加密/解密结果将显示在这里..."></textarea>
+            </div>
+
+            <!-- 二次加密回填按钮 -->
+            <button class="btn-secondary" onclick="sendBackToInput()">
+                🔄 将结果作为新输入 (用于二次/多次加密)
+            </button>
+        </div>
+    </div>
+
+    <!-- 提示弹窗 -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // ===================== 核心配置：Base256 Emoji 映射表 =====================
+        // 严格筛选256个【单Unicode码点、无变体、全平台渲染一致、高辨识度】Emoji
+        // 索引0-255一一对应，顺序不可修改，加密解密共用同一张表
+        const emojiMap = [
+            // 0-63: 小黄脸表情（高辨识度基础款）
+            '😀', '😁', '😂', '😃', '😄', '😅', '😆', '😇',
+            '😈', '😉', '😊', '😋', '😌', '😍', '😎', '😏',
+            '😐', '😑', '😒', '😓', '😔', '😕', '😖', '😗',
+            '😘', '😙', '😚', '😛', '😜', '😝', '😞', '😟',
+            '😠', '😡', '😢', '😣', '😤', '😥', '😦', '😧',
+            '😨', '😩', '😪', '😫', '😬', '😭', '😮', '😯',
+            '😰', '😱', '😲', '😳', '😴', '😵', '😶', '😷',
+            '😸', '😹', '😺', '😻', '😼', '😽', '😾', '😿',
+            // 64-127: 手势&身体部位（单码点无肤色）
+            '🙀', '🙁', '🙂', '🙃', '🙄', '🙅', '🙆', '🙇',
+            '🙈', '🙉', '🙊', '🙋', '🙌', '🙍', '🙎', '🙏',
+            '👀', '👁', '👂', '👃', '👄', '👅', '👆', '👇',
+            '👈', '👉', '👊', '👋', '👌', '👍', '👎', '👏',
+            '👐', '👑', '👒', '👓', '👔', '👕', '👖', '👗',
+            '👘', '👙', '👚', '👛', '👜', '👝', '👞', '👟',
+            '👠', '👡', '👢', '👣', '👤', '👥', '👦', '👧',
+            '👨', '👩', '👪', '👫', '👬', '👭', '👮', '👯',
+            // 128-191: 动物&植物（无组合款）
+            '👰', '👱', '👲', '👳', '👴', '👵', '👶', '👷',
+            '👸', '👹', '👺', '👻', '👼', '👽', '👾', '👿',
+            '💀', '💁', '💂', '💃', '💄', '💅', '💆', '💇',
+            '💈', '💉', '💊', '💋', '💌', '💍', '💎', '💏',
+            '💐', '💑', '💒', '💓', '💔', '💕', '💖', '💗',
+            '💘', '💙', '💚', '💛', '💜', '💝', '💞', '💟',
+            '💠', '💡', '💢', '💣', '💤', '💥', '💦', '💧',
+            '💨', '💩', '💪', '💫', '💬', '💭', '💮', '💯',
+            // 192-255: 物品、天气、符号（补全256个，无歧义）
+            '💰', '💱', '💲', '💳', '💴', '💵', '💶', '💷',
+            '💸', '💹', '💺', '💻', '💼', '💽', '💾', '💿',
+            '📀', '📁', '📂', '📃', '📄', '📅', '📆', '📇',
+            '📈', '📉', '📊', '📋', '📌', '📍', '📎', '📏',
+            '📐', '📑', '📒', '📓', '📔', '📕', '📖', '📗',
+            '📘', '📙', '📚', '📛', '📜', '📝', '📞', '📟',
+            '📠', '📡', '📢', '📣', '📤', '📥', '📦', '📧',
+            '📨', '📩', '📪', '📫', '📬', '📭', '📮', '📯'
+        ];
+
+        // 反向映射表，解密用，提前构建提升性能
+        const emojiReverseMap = new Map();
+        emojiMap.forEach((emoji, index) => {
+            emojiReverseMap.set(emoji, index);
+        });
+
+        // ===================== 核心加解密算法 =====================
+        /**
+         * 加密：文本 → Base256 Emoji
+         * 原理：UTF-8文本 → Uint8Array字节数组(0-255) → 1字节对应1个Emoji
+         */
+        function encrypt(text) {
+            if (!text) return '';
+            // 转UTF-8字节数组，完美支持所有Unicode字符（中文、emoji等）
+            const utf8Bytes = new TextEncoder().encode(text);
+            // 字节→Emoji一对一映射，零膨胀
+            let emojiStr = '';
+            for (const byte of utf8Bytes) {
+                emojiStr += emojiMap[byte];
+            }
+            return emojiStr;
+        }
+
+        /**
+         * 解密：Base256 Emoji → 原文本
+         * 原理：Emoji字符串 → 索引数组(0-255) → Uint8Array字节数组 → UTF-8文本
+         */
+        function decrypt(emojiStr) {
+            if (!emojiStr) return '';
+            // 正确拆分Emoji（Array.from可正确识别Unicode码点，避免拆分错误）
+            const emojiArray = Array.from(emojiStr);
+            const bytes = [];
+            const invalidEmojis = [];
+
+            for (const emoji of emojiArray) {
+                const index = emojiReverseMap.get(emoji);
+                if (index === undefined) {
+                    invalidEmojis.push(emoji);
+                    continue;
+                }
+                bytes.push(index);
+            }
+
+            // 错误提示
+            if (invalidEmojis.length > 0) {
+                showToast(`发现${invalidEmojis.length}个无效Emoji，已自动跳过`, 'error');
+            }
+
+            // 字节数组转回UTF-8文本
+            const uint8Array = new Uint8Array(bytes);
+            return new TextDecoder().decode(uint8Array);
+        }
+
+        // ===================== 页面交互逻辑 =====================
+        const inputArea = document.getElementById('input-area');
+        const outputArea = document.getElementById('output-area');
+        const inputCount = document.getElementById('input-count');
+        const outputCount = document.getElementById('output-count');
+
+        // 输入字数实时统计
+        inputArea.addEventListener('input', updateInputCount);
+        function updateInputCount() {
+            const text = inputArea.value;
+            const charLength = text.length;
+            const byteLength = new TextEncoder().encode(text).length;
+            inputCount.textContent = `字符数：${charLength} | 字节数：${byteLength}`;
+        }
+
+        // 加密处理
+        function handleEncrypt() {
+            const input = inputArea.value.trim();
+            if (!input) {
+                showToast('请输入要加密的内容', 'error');
+                return;
+            }
+            const result = encrypt(input);
+            outputArea.value = result;
+            outputCount.textContent = `Emoji 数量：${Array.from(result).length}`;
+            showToast('加密成功！', 'success');
+        }
+
+        // 解密处理
+        function handleDecrypt() {
+            const input = inputArea.value.trim();
+            if (!input) {
+                showToast('请输入要解密的Emoji密文', 'error');
+                return;
+            }
+            const result = decrypt(input);
+            outputArea.value = result;
+            outputCount.textContent = `字符数：${result.length}`;
+            if (result) {
+                showToast('解密成功！', 'success');
+            }
+        }
+
+        // 复制结果
+        async function copyResult() {
+            const result = outputArea.value;
+            if (!result) {
+                showToast('没有可复制的内容', 'error');
+                return;
+            }
+
+            try {
+                // 现代浏览器API
+                await navigator.clipboard.writeText(result);
+                showToast('已复制到剪贴板！', 'success');
+            } catch (err) {
+                // 兼容旧浏览器
+                outputArea.select();
+                document.execCommand('copy');
+                showToast('已复制到剪贴板！', 'success');
+            }
+        }
+
+        // 回填结果到输入框（二次加密用）
+        function sendBackToInput() {
+            const result = outputArea.value;
+            if (!result) {
+                showToast('没有可回填的内容', 'error');
+                return;
+            }
+            inputArea.value = result;
+            outputArea.value = '';
+            updateInputCount();
+            outputCount.textContent = 'Emoji 数量：0';
+            inputArea.focus();
+            showToast('已回填到输入框，可进行二次加密', 'success');
+        }
+
+        // 清空全部
+        function clearAll() {
+            inputArea.value = '';
+            outputArea.value = '';
+            updateInputCount();
+            outputCount.textContent = 'Emoji 数量：0';
+            showToast('已清空全部内容', 'success');
+        }
+
+        // 提示弹窗
+        function showToast(message, type = 'default') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast show ${type}`;
+            
+            setTimeout(() => {
+                toast.className = 'toast';
+            }, 2500);
+        }
+    </script>
+</body>
+</html>

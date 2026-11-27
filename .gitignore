@@ -1,0 +1,11 @@
+# 私有资源：阅读归档单独部署到带权限验证的服务器，不进入公开仓库
+陌路-阅读网页/
+
+# 部署时排除本地工具产物与系统文件
+.screenshots/
+.trae-html-share-packages/
+.trae/
+.vscode/
+Thumbs.db
+desktop.ini
+.DS_Store

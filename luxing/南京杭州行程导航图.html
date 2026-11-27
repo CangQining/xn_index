@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>南京杭州 · 高德导航地图</title>
+<style>
+  :root{
+    --ink:#26215c; --sub:#5f5e5a; --line:#d3d1c7; --bg:#faf9f5; --card:#ffffff;
+    --blue:#185fa5; --blue-bg:#e6f1fb; --teal:#0f6e56; --teal-bg:#e1f5ee;
+    --amber:#854f0b; --amber-bg:#faeeda; --red:#a32d2d; --red-bg:#fcebeb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:#2c2c2a;
+       line-height:1.65;padding:24px 16px 56px;max-width:900px;margin:0 auto;-webkit-text-size-adjust:100%}
+
+  h1{font-size:25px;font-weight:600;color:var(--ink);letter-spacing:.5px}
+  .meta{color:var(--sub);font-size:13px;margin-top:6px}
+
+  .tabs{display:flex;gap:8px;margin:20px 0 6px;flex-wrap:wrap;position:sticky;top:0;
+        background:var(--bg);padding:10px 0;z-index:20;border-bottom:1px solid var(--line)}
+  .tab{flex:1;min-width:104px;text-align:center;padding:9px 10px;border-radius:10px;
+       border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;
+       color:var(--sub);cursor:pointer;transition:.15s;user-select:none}
+  .tab:hover{border-color:var(--blue);color:var(--blue)}
+  .tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .tab small{display:block;font-size:11px;font-weight:400;opacity:.75;margin-top:1px}
+
+  .panel{display:none;animation:fade .22s ease}
+  .panel.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  .hint{background:var(--blue-bg);border:1px solid #a8cdf0;border-radius:12px;
+        padding:12px 15px;margin:14px 0;font-size:13px;color:var(--blue)}
+  .hint b{color:var(--ink)}
+  .hint ol{margin:6px 0 0 18px;font-size:12.5px;line-height:1.75}
+
+  .route{background:var(--card);border:1px solid var(--line);border-radius:14px;
+         padding:16px 16px 8px;margin:16px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+  .route-hd{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;
+            padding-bottom:11px;border-bottom:1px solid var(--line);margin-bottom:4px}
+  .day-tag{background:var(--ink);color:#fff;font-size:12px;font-weight:600;
+           padding:2px 9px;border-radius:9px;white-space:nowrap}
+  .route-hd h2{font-size:16px;font-weight:600;color:var(--ink)}
+  .route-hd .sum{font-size:12px;color:var(--sub);margin-left:auto;white-space:nowrap}
+
+  .stop{display:flex;gap:13px;padding:11px 0;border-bottom:1px dashed #e6e4dc;
+        position:relative;text-decoration:none;color:inherit;transition:background .15s}
+  .stop:last-child{border-bottom:0}
+  .stop:hover{background:#f7fbff}
+  .stop:hover .nm{color:var(--blue)}
+  .stop:hover .go{opacity:1}
+
+  .idx{flex:0 0 26px;height:26px;border-radius:50%;background:var(--blue-bg);color:var(--blue);
+       font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;
+       margin-top:1px;position:relative}
+  .stop.hotel .idx{background:var(--teal-bg);color:var(--teal)}
+  .stop.food .idx{background:var(--amber-bg);color:var(--amber)}
+  .stop.transit .idx{background:#eeedfe;color:var(--ink)}
+  .idx::after{content:"";position:absolute;left:50%;top:28px;width:1px;height:calc(100% - 18px);
+              background:var(--line);transform:translateX(-50%)}
+  .stop:last-child .idx::after{display:none}
+
+  .body{flex:1;min-width:0}
+  .nm{font-weight:600;font-size:14.5px;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+  .tm{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--blue);
+      font-weight:600;margin-right:7px}
+  .ds{font-size:12.5px;color:var(--sub);margin-top:2px}
+  .go{opacity:0;font-size:11.5px;color:#fff;background:var(--blue);padding:1px 7px;
+      border-radius:8px;white-space:nowrap;transition:.15s;font-weight:500}
+  @media(hover:none){.go{opacity:1}}
+
+  .note{background:var(--amber-bg);border:1px solid #ef9f27;border-radius:10px;
+        padding:10px 13px;margin:4px 0 12px;font-size:12.5px;color:var(--amber)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:12px 0}
+  .cell{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:11px 13px;
+        text-decoration:none;color:inherit;transition:.15s;display:block}
+  .cell:hover{border-color:var(--blue);background:#f7fbff;transform:translateY(-1px)}
+  .cell b{font-size:13.5px;color:var(--ink);display:block;margin-bottom:2px}
+  .cell span{font-size:11.5px;color:var(--sub)}
+  .cell:hover b{color:var(--blue)}
+
+  h3.sec{font-size:14px;font-weight:600;color:var(--ink);margin:26px 0 4px;
+         padding-left:10px;border-left:3px solid var(--ink)}
+
+  .routeline{background:var(--card);border:1px solid var(--line);border-radius:12px;
+             padding:12px 15px;margin:10px 0;font-size:13px}
+  .routeline a{color:var(--blue);text-decoration:none;font-weight:600;
+               border-bottom:1px dashed rgba(24,95,165,.45)}
+  .routeline a:hover{background:var(--blue-bg);border-bottom-style:solid}
+  .routeline .small{color:var(--sub)}
+
+  footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);
+         font-size:11.5px;color:var(--sub);line-height:1.8}
+  footer b{color:var(--ink)}
+
+  /* ---- 与 CYBER NEXUS 主题对齐 ---- */
+  :root{
+    --ink:#eaf4ff; --sub:#8fa3bd; --line:rgba(255,255,255,.10); --bg:#060913; --card:rgba(13,19,38,.72);
+    --blue:#7dd3fc; --blue-bg:rgba(0,242,254,.10); --teal:#34f5c5; --teal-bg:rgba(16,185,129,.12);
+    --amber:#fcd34d; --amber-bg:rgba(251,191,36,.12); --red:#ff6b9a; --red-bg:rgba(255,0,127,.10);
+  }
+  html{background:var(--bg)}
+  body{color:#c7d3e4;
+    background-image:radial-gradient(760px 420px at 8% -10%,rgba(0,242,254,.10),transparent 60%),
+                     radial-gradient(720px 420px at 100% 0%,rgba(123,44,191,.18),transparent 60%);
+    background-repeat:no-repeat}
+  h1{color:#f2f8ff}
+  .tabs{background:rgba(6,9,19,.9);border-bottom-color:var(--line)}
+  .tab{background:rgba(255,255,255,.04);border-color:var(--line);color:#94a3b8}
+  .tab:hover{border-color:rgba(0,242,254,.6);color:#67e8f9}
+  .tab.on{background:linear-gradient(135deg,rgba(0,242,254,.20),rgba(123,44,191,.32));border-color:rgba(0,242,254,.5);color:#f2f8ff}
+  .hint{background:var(--blue-bg);border-color:rgba(0,242,254,.35);color:#a5f3fc}
+  .hint b{color:#f2f8ff}
+  .route{background:var(--card);border-color:var(--line);box-shadow:none;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .route-hd{border-bottom-color:var(--line)}
+  .day-tag{background:linear-gradient(135deg,#00f2fe,#9d4edd);color:#04121a}
+  .stop{border-bottom-color:rgba(255,255,255,.07)}
+  .stop:hover{background:rgba(0,242,254,.06)}
+  .stop:hover .nm{color:#67e8f9}
+  .idx{background:rgba(0,242,254,.12);color:#67e8f9}
+  .stop.hotel .idx{background:rgba(16,185,129,.16);color:#34f5c5}
+  .stop.food .idx{background:rgba(251,191,36,.16);color:#fcd34d}
+  .stop.transit .idx{background:rgba(123,44,191,.22);color:#d8b4fe}
+  .idx::after{background:var(--line)}
+  .nm{color:#eaf4ff}
+  .tm{color:#67e8f9}
+  .go{background:#00f2fe;color:#04121a}
+  .note{background:var(--amber-bg);border-color:rgba(251,191,36,.35);color:#fde68a}
+  .cell{background:var(--card);border-color:var(--line)}
+  .cell:hover{border-color:rgba(0,242,254,.45);background:rgba(0,242,254,.06)}
+  .cell b{color:#eaf4ff}
+  .cell:hover b{color:#67e8f9}
+  h3.sec{color:#eaf4ff;border-left-color:#00f2fe}
+  .routeline{background:var(--card);border-color:var(--line)}
+  .routeline a{color:#67e8f9;border-bottom-color:rgba(0,242,254,.4)}
+  .routeline a:hover{background:rgba(0,242,254,.10)}
+  .ds a{color:#67e8f9;text-decoration:none;border-bottom:1px solid rgba(0,242,254,.4)}
+  .ds a:hover{color:#a5f3fc}
+  footer{border-top-color:var(--line)}
+  footer b{color:#eaf4ff}
+</style>
+</head>
+<body>
+
+<h1>南京 + 杭州 · 高德导航地图</h1>
+<p class="meta">2026.10.3 — 10.6 · 点一下就用高德导航过去<br>
+4 天完整动线 · 已含住宿与交通节点</p>
+
+<div class="hint">
+<b>怎么用（点一下就行）：</b>
+<ol>
+<li>点任意<b>地点名</b> → 高德打开该地点（手机端优先调起 App）</li>
+<li>点序号下方的「<b>导航去这里</b>」→ 直接进入路线规划，起点自动取你的当前位置</li>
+<li>点「<b>查看当天全部点位</b>」→ 一张图上标出当天所有点，可逐个发起导航</li>
+</ol>
+</div>
+
+<div class="tabs">
+  <div class="tab on" data-p="p1">D1 · 10.3<small>北京 → 南京</small></div>
+  <div class="tab" data-p="p2">D2 · 10.4<small>南京 → 杭州</small></div>
+  <div class="tab" data-p="p3">D3 · 10.5<small>杭州西线</small></div>
+  <div class="tab" data-p="p4">D4 · 10.6<small>杭州 → 北京</small></div>
+</div>
+
+<!-- ================= D1 ================= -->
+<div class="panel on" id="p1">
+  <div class="route">
+    <div class="route-hd"><span class="day-tag">D1</span><h2>北京 → 南京 · 总统府 + 秦淮夜游</h2><span class="sum">G43 · 09:03 发</span></div>
+
+    <div class="stop transit">
+      <div class="idx">1</div>
+      <div class="body">
+        <div class="nm"><span class="tm">07:45</span><a target="_blank" style="color:inherit;text-decoration:none" href="https://uri.amap.com/marker?position=116.3786,39.8652&name=%E5%8C%97%E4%BA%AC%E5%8D%97%E7%AB%99&coordinate=gaode&src=workbuddy&callnative=1">北京南站</a></div>
+        <div class="ds">地铁前往，国庆安检排队久，提前 1 小时到站<br>
+        <a target="_blank" href="https://uri.amap.com/navigation?to=116.3786,39.8652,%E5%8C%97%E4%BA%AC%E5%8D%97%E7%AB%99&mode=car&src=workbuddy&callnative=1">导航去这里 ›</a></div>
+      </div>
+    </div>
+
+    <div class="stop transit">
+      <div class="idx">2</div>
+      <div class="body">
+        <div class="nm"><span class="tm">12:29</span><a target="_blank" style="color:inherit;text-decoration:none" href="https://uri.amap.com/marker?position=118.7968,31.9686&name=%E5%8D%97%E4%BA%AC%E5%8D%97%E7%AB%99&coordinate=gaode&src=workbuddy&callnative=1">南京南站</a></div>
+        <div class="ds">G43 抵达 · 换地铁 3 号线（林场方向）→ 常府街站 1 号口<br>
+        <a target="_blank" href="https://uri.amap.com/navigation?to=118.7968,31.9686,%E5%8D%97%E4%BA%AC%E5%8D%97%E7%AB%99&mode=car&src=workbuddy&callnative=1">导航去这里 ›</a></div>
+      </div>
+    </div>
+
+    <div class="stop hotel">
+      <div class="idx">3</div>
+      <div class="body">
+        <div class="nm"><span class="tm">13:00</span><a target="_blank" style="color:inherit;text-decoration:none" href="https://uri.amap.com/marker?position=118.7928,32.0384&name=%E6%9C%9D%E6%94%BF%E5%AE%BE%E9%A6%86%EF%BC%88%E5%A4%AA%E5%B9%B3%E5%8D%97%E8%B7%AF330%E5%8F%B7%EF%BC%89&coordinate=gaode&src=workbuddy&callnative=1">Z+朝政宾馆（住）</a></div>
+        <div class="ds">太平南路 330 号 2 楼 · 常府街站 1 号口步行约 100 米<br>
+        <a target="_blank" href="https://uri.amap.com/navigation?to=118.7928,32.0384,%E6%9C%9D%E6%94%BF%E5%AE%BE%E9%A6%86&mode=car&src=workbuddy&callnative=1">导航去这里 ›</a></div>
+      </div>
+    </div>
+
+    <div class="stop food">
+      <div class="idx">4</div>
+      <div class="body">
+        <div class="nm"><span class="tm">13:10</span>午餐 · 太平南路一带</div>
+        <div class="ds">绿柳居素菜馆 / 章云板鸭，就在酒店这条街</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="idx">5</div>
+      <div class="body">
+        <div class="nm"><span class="tm">14:30</span><a target="_blank" style="color:inherit;text-decoration:none" href="https://uri.amap.com/marker?position=118.7975,32.0451&name=%E5%8D%97%E4%BA%AC%E6%80%BB%E7%BB%9F%E5%BA%9C&coordinate=gaode&src=workbuddy&callnative=1">总统府</a></div>
+        <div class="ds">地铁 3 号线常府街 → 大行宫（2 站）→ 5 号口出 · 17:00 停止入馆 · 凭身份证<br>
+        <a target="_blank" href="https://uri.amap.com/navigation?to=118.7975,32.0451,%E5%8D%97%E4%BA%AC%E6%80%BB%E7%BB%9F%E5%BA%9C&mode=car&src=workbuddy&callnative=1">导航去这里 ›</a></div>
+      </div>
+    </div>
+
+    <div class="stop food">
+      <div class="idx">6</div>
+      <div class="body">
+        <div class="nm"><span class="tm">18:15</span><a target="_blank" style="color:inherit;text-decoration:none" href="https://uri.amap.com/marker?position=118.7953,32.0466&name=%E5%8D%97%E4%BA%AC1912%E8%A1%97%E5%8C%BA&coordinate=gaode&src=workbuddy&callnative=1">晚餐 · 1912 街区</a></div>
+        <div class="ds">总统府旁，步行即到<br>
+        <a target="_blank" href="https://uri.amap.com/navigation?to=118.7953,32.0466,%E5%8D%97%E4%BA%AC1912%E8%A1%97%E5%8C%BA&mode=car&src=workbuddy&callnative=1">导航去这里 ›</a></div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="idx">7</div>
+      <div class="body">
+        <div class="nm"><span class="tm">19:30</span><a target="_blank" style="color:inherit;text-decoration:none" href="https://uri.amap.com/marker?position=118.7897,32.0196&name=%E8%80%81%E9%97%A8%E4%B8%9C&coordinate=gaode&src=workbuddy&callnative=1">老门东</a></div>
+        <div class="ds">箍桶巷小吃：蒋有记锅贴、小郑酥烧饼<br>
+        <a target="_blank" href="https://uri.amap.com/navigation?to=118.7897,32.0196,%E8%80%81%E9%97%A8%E4%B8%9C&mode=car&src=workbuddy&callnative=1">导航去这里 ›</a></div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="idx">8</div>
+      <div class="body">
+        <div class="nm"><span class="tm">20:30</span><a target="_blank" style="color:inherit;text-decoration:none" href="https://uri.amap.com/marker?position=118.7903,32.0206&name=%E5%A4%AB%E5%AD%90%E5%BA%99%E7%A7%A6%E6%B7%AE%E6%B2%B3&coordinate=gaode&src=workbuddy&callnative=1">夫子庙 · 秦淮河画舫</a></div>
+        <div class="ds">泮池码头乘画舫夜游，约 50 分钟<br>
+        <a target="_blank" href="https://uri.amap.com/navigation?to=118.7903,32.0206,%E5%A4%AB%E5%AD%90%E5%BA%99&mode=car&src=workbuddy&callnative=1">导航去这里 ›</a></div>
+      </div>
+    </div>
+
+    <div class="stop hotel">
+      <div class="idx">9</div>
+      <div class="body">
+        <div class="nm"><span class="tm">21:30</span>回酒店</div>
+        <div class="ds">步行约 15 分钟，或 3 号线夫子庙站 1 站回常府街</div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sec">当天全部点位</h3>
+  <div class="routeline">
+    <a target="_blank" href="https://uri.amap.com/marker?markers=116.3786,39.8652,%E5%8C%97%E4%BA%AC%E5%8D%97%E7%AB%99%7C118.7968,31.9686,%E5%8D%97%E4%BA%AC%E5%8D%97%E7%AB%99%7C118.7928,32.0384,%E6%9C%9D%E6%94%BF%E5%AE%BE%E9%A6%86%7C118.7975,32.0451,%E6%80%BB%E7%BB%9F%E5%BA%9C%7C118.7953,32.0466,1912%E8%A1%97%E5%8C%BA%7C118.7897,32.0196,%E8%80%81%E9%97%A8%E4%B8%9C%7C118.7903,32.0206,%E5%A4%AB%E5%AD%90%E5%BA%99&src=workbuddy&callnative=1">▶ 查看当天全部点位</a>
+    <span class="small">　北京南站 → 南京南站 → 酒店 → 总统府 → 1912 → 老门东 → 夫子庙</span>
+  </div>
+
+  <div class="note"><b>今天的关键：</b>总统府 17:00 停止入馆，须按预约时段凭身份证入园。G43 12:29 到南京，时间很宽裕。</div>
+</div>
+
+<!-- ================= D2 ================= -->
+<div class="panel" id="p2">
+  <div class="route">
+    <div class="route-hd"><span class="day-tag">D2</span><h2>朝天宫 → 转场杭州 · 西湖东线</h2><span class="sum">G43 · 12:32 发</span></div>
+
+    <div class="stop hotel">
+      <div class="idx">1</div>
+      <div class="body">
+        <div class="nm"><span class="tm">07:30</span>退房 · 行李寄存前台</div>
+        <div class="ds">当晚住杭州，别拖着箱子逛</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="idx">2</div>
+      <div class="body">
+        <div class="nm"><span class="tm">08:30</span><a target="_blank" style="color:inherit;text-decoration:none" href="https://uri.amap.com/marker?position=118.7755,32.0373&name=%E5%8D%97%E4%BA%AC%E6%9C%9D%E5%A4%A9%E5%AE%AB&coordinate=gaode&src=workbuddy&callnative=1">朝天宫（南京市博物馆）</a></div>
+        <div class="ds">骑行约 8 分钟 / 步行 20 分钟 · ¥25 · 明清官式建筑群<br>
+        <a target="_blank" href="https://uri.amap.com/navigation?to=118.7755,32.0373,%E6%9C%9D%E5%A4%A9%E5%AE%AB&mode=car&src=workbuddy&callnative=1">导航去这里 ›</a></div>
+      </div>
+    </div>
+
+    <div class="stop transit">
+      <div class="idx">3</div>
+      <div class="body">
+        <div class="nm"><span class="tm">11:15</span>回酒店取行李 → 南京南站</div>
+        <div class="ds">3 号线常府街直达，7 站约 20 分钟</div>
+      </div>
+    </div>
+
+    <div class="stop transit">
+      <div class="idx">4</div>
+      <div class="body">
+        <div class="nm"><span class="tm">13:34</span><a target="_blank" style="color:inherit;text-decoration:none" href="https://uri.amap.com/marker?position=120.2124,30.2903&name=%E6%9D%AD%E5%B7%9E%E4%B8%9C%E7%AB%99&coordinate=gaode&src=workbuddy&callnative=1">杭州东站</a></div>
+        <div class="ds">G43 抵达 · 打车约 ¥25／20 分钟，或地铁 1 号线 → 打铁关换 5 号线 → 万安桥<br>
+        <a target="_blank" href="https://uri.amap.com/navigation?to=120.2124,30.2903,%E6%9D%AD%E5%B7%9E%E4%B8%9C%E7%AB%99&mode=car&src=workbuddy&callnative=1">导航去这里 ›</a></div>
+      </div>
+    </div>
+
+    <div class="stop hotel">
+      <div class="idx">5</div>
+      <div class="body">
+        <div class="nm"><span class="tm">14:15</span><a target="_blank" style="color:inherit;text-decoration:none" href="https://uri.amap.com/marker?position=120.1729,30.2497&name=%E5%A6%82%E5%AE%B6%E7%B2%BE%E9%80%89%EF%BC%88%E6%9D%AD%E5%B7%9E%E8%A5%BF%E6%B9%96%E6%B9%96%E6%BB%A8%E5%BA%86%E6%98%A5%E8%B7%AF%E5%BA%97%EF%BC%89&coordinate=gaode&src=workbuddy&callnative=1">如家精选（马市街，住 2 晚）</a></div>
+        <div class="ds">马市街 131 号 · 万安桥站（5 号线）780 米 · 步行西湖约 750 米<br>
+        <a target="_blank" href="https://uri.amap.com/navigation?to=120.1729,30.2497,%E9%A9%AC%E5%B8%82%E8%A1%97131%E5%8F%B7&mode=car&src=workbuddy&callnative=1">导航去这里 ›</a></div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="idx">6</div>
+      <div class="body">
+        <div class="nm"><span class="tm">15:00</span><a target="_blank" style="color:inherit;text-decoration:none" href="https://uri.amap.com/marker?position=120.1498,30.2596&name=%E6%96%AD%E6%A1%A5%E6%AE%8B%E9%9B%AA&coordinate=gaode&src=workbuddy&callnative=1">断桥残雪 → 白堤 → 孤山</a></div>
+        <div class="ds">平湖秋月 · 西泠印社 · 西泠桥 · 北山街梧桐，约 4km 平路<br>
+        <a target="_blank" href="https://uri.amap.com/navigation?to=120.1498,30.2596,%E6%96%AD%E6%A1%A5%E6%AE%8B%E9%9B%AA&mode=car&src=workbuddy&callnative=1">导航去这里 ›</a></div>
+      </div>
+    </div>
+
+    <div class="stop food">
+      <div class="idx">7</div>
+      <div class="body">
+        <div class="nm"><span class="tm">18:00</span>晚餐 · 知味观湖滨总店 / 新白鹿</div>
+        <div class="ds">龙井虾仁、东坡肉、片儿川</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="idx">8</div>
+      <div class="body">
+        <div class="nm"><span class="tm">19:30</span><a target="_blank" style="color:inherit;text-decoration:none" href="https://uri.amap.com/marker?position=120.1610,30.2490&name=%E8%A5%BF%E6%B9%96%E9%9F%B3%E4%B9%90%E5%96%B7%E6%B3%89%EF%BC%88%E6%B9%96%E6%BB%A8%E4%B8%89%E5%85%AC%E5%9B%AD%EF%BC%89&coordinate=gaode&src=workbuddy&callnative=1">湖滨步行街 + 西湖音乐喷泉</a></div>
+        <div class="ds">湖滨三公园，一般 19:00／20:00 各一场，提前 30 分钟占位<br>
+        <a target="_blank" href="https://uri.amap.com/navigation?to=120.1610,30.2490,%E8%A5%BF%E6%B9%96%E9%9F%B3%E4%B9%90%E5%96%B7%E6%B3%89&mode=car&src=workbuddy&callnative=1">导航去这里 ›</a></div>
+      </div>
+    </div>
+
+    <div class="stop hotel">
+      <div class="idx">9</div>
+      <div class="body">
+        <div class="nm"><span class="tm">21:00</span>西湖边散步回酒店</div>
+        <div class="ds">湖滨 → 马市街，约 1.2 公里</div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sec">当天全部点位</h3>
+  <div class="routeline">
+    <a target="_blank" href="https://uri.amap.com/marker?markers=118.7968,31.9686,%E5%8D%97%E4%BA%AC%E5%8D%97%E7%AB%99%7C118.7755,32.0373,%E6%9C%9D%E5%A4%A9%E5%AE%AB%7C120.2124,30.2903,%E6%9D%AD%E5%B7%9E%E4%B8%9C%E7%AB%99%7C120.1729,30.2497,%E9%A9%AC%E5%B8%82%E8%A1%97131%E5%8F%B7%7C120.1498,30.2596,%E6%96%AD%E6%A1%A5%E6%AE%8B%E9%9B%AA%7C120.1610,30.2490,%E8%A5%BF%E6%B9%96%E9%9F%B3%E4%B9%90%E5%96%B7%E6%B3%89&src=workbuddy&callnative=1">▶ 查看当天全部点位</a>
+    <span class="small">　南京南站 → 朝天宫 → 杭州东站 → 酒店 → 断桥 → 音乐喷泉</span>
+  </div>
+
+  <div class="note"><b>转场日：</b>行李寄存南京前台，11:15 回来取。G43 12:32 发，13:34 到杭州东。</div>
+</div>
+
+<!-- ================= D3 ================= -->
+<div class="panel" id="p3">
+  <div class="route">
+    <div class="route-hd"><span class="day-tag">D3</span><h2>灵隐寺 + 龙井 + 西湖南线</h2><span class="sum">需早起 · 07:00 到灵隐</span></div>
+
+    <div class="stop hotel">
+      <div class="idx">1</div>
+      <div class="body">
+        <div class="nm"><span class="tm">06:30</span>酒店出发（打车）</div>
+        <div class="ds">灵隐是国庆最挤的地方，7 点前到基本不排队</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="idx">2</div>
+      <div class="body">
+        <div class="nm"><span class="tm">07:00</span><a target="_blank" style="color:inherit;text-decoration:none" href="https://uri.amap.com/marker?position=120.1010,30.2400&name=%E7%81%B5%E9%9A%90%E5%AF%BA%EF%BC%88%E9%A3%9E%E6%9D%A5%E5%B3%B0%E6%99%AF%E5%8C%BA%EF%BC%89&coordinate=gaode&src=workbuddy&callnative=1">飞来峰景区 + 灵隐寺</a></div>
+        <div class="ds">飞来峰免大门票（凭预约）；灵隐寺主寺另买香花券 ¥30<br>
+        咫尺西天牌坊 → 冷泉溪 → 大肚弥勒 → 青林洞 → 理公塔 → 天王殿 → 大雄宝殿 → 药师殿 → 五百罗汉堂<br>
+        <a target="_blank" href="https://uri.amap.com/navigation?to=120.1010,30.2400,%E7%81%B5%E9%9A%90%E5%AF%BA&mode=car&src=workbuddy&callnative=1">导航去这里 ›</a></div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="idx">3</div>
+      <div class="body">
+        <div class="nm"><span class="tm">09:30</span><a target="_blank" style="color:inherit;text-decoration:none" href="https://uri.amap.com/marker?position=120.0940,30.2095&name=%E6%B3%95%E5%96%9C%E5%AF%BA&coordinate=gaode&src=workbuddy&callnative=1">上天竺 · 法喜寺</a></div>
+        <div class="ds">网红御守 · 素斋 ¥10 管饱<br>
+        <a target="_blank" href="https://uri.amap.com/navigation?to=120.0940,30.2095,%E6%B3%95%E5%96%9C%E5%AF%BA&mode=car&src=workbuddy&callnative=1">导航去这里 ›</a></div>
+      </div>
+    </div>
+
+    <div class="stop food">
+      <div class="idx">4</div>
+      <div class="body">
+        <div class="nm"><span class="tm">11:30</span><a target="_blank" style="color:inherit;text-decoration:none" href="https://uri.amap.com/marker?position=120.1090,30.2225&name=%E9%BE%99%E4%BA%95%E6%9D%91&coordinate=gaode&src=workbuddy&callnative=1">龙井村 / 梅家坞（午餐）</a></div>
+        <div class="ds">茶园农家菜：龙井虾仁、茶香鸡，饭后茶山散步<br>
+        <a target="_blank" href="https://uri.amap.com/navigation?to=120.1090,30.2225,%E9%BE%99%E4%BA%95%E6%9D%91&mode=car&src=workbuddy&callnative=1">导航去这里 ›</a></div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="idx">5</div>
+      <div class="body">
+        <div class="nm"><span class="tm">14:00</span><a target="_blank" style="color:inherit;text-decoration:none" href="https://uri.amap.com/marker?position=120.1365,30.2425&name=%E8%8B%8F%E5%A0%A4%E6%98%A5%E6%99%93&coordinate=gaode&src=workbuddy&callnative=1">苏堤春晓 → 花港观鱼</a></div>
+        <div class="ds">体力不够可骑共享单车<br>
+        <a target="_blank" href="https://uri.amap.com/navigation?to=120.1365,30.2425,%E8%8B%8F%E5%A0%A4&mode=car&src=workbuddy&callnative=1">导航去这里 ›</a></div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="idx">6</div>
+      <div class="body">
+        <div class="nm"><span class="tm">16:00</span><a target="_blank" style="color:inherit;text-decoration:none" href="https://uri.amap.com/marker?position=120.1484,30.2315&name=%E9%9B%B7%E5%B3%B0%E5%A1%94&coordinate=gaode&src=workbuddy&callnative=1">雷峰塔</a></div>
+        <div class="ds">¥40 · 日落时分西湖全景是全程最佳机位，16:30 前上去占位<br>
+        <a target="_blank" href="https://uri.amap.com/navigation?to=120.1484,30.2315,%E9%9B%B7%E5%B3%B0%E5%A1%94&mode=car&src=workbuddy&callnative=1">导航去这里 ›</a></div>
+      </div>
+    </div>
+
+    <div class="stop food">
+      <div class="idx">7</div>
+      <div class="body">
+        <div class="nm"><span class="tm">17:30</span><a target="_blank" style="color:inherit;text-decoration:none" href="https://uri.amap.com/marker?position=120.1724,30.2401&name=%E6%B2%B3%E5%9D%8A%E8%A1%97&coordinate=gaode&src=workbuddy&callnative=1">清河坊 · 河坊街</a></div>
+        <div class="ds">定胜糕、葱包桧、油墩儿<br>
+        <a target="_blank" href="https://uri.amap.com/navigation?to=120.1724,30.2401,%E6%B2%B3%E5%9D%8A%E8%A1%97&mode=car&src=workbuddy&callnative=1">导航去这里 ›</a></div>
+      </div>
+    </div>
+
+    <div class="stop hotel">
+      <div class="idx">8</div>
+      <div class="body">
+        <div class="nm"><span class="tm">19:00</span>湖滨夜景 → 回酒店</div>
+        <div class="ds">早点休息，明天赶飞机</div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sec">当天全部点位</h3>
+  <div class="routeline">
+    <a target="_blank" href="https://uri.amap.com/marker?markers=120.1010,30.2400,%E7%81%B5%E9%9A%90%E5%AF%BA%7C120.0940,30.2095,%E6%B3%95%E5%96%9C%E5%AF%BA%7C120.1090,30.2225,%E9%BE%99%E4%BA%95%E6%9D%91%7C120.1365,30.2425,%E8%8B%8F%E5%A0%A4%E6%98%A5%E6%99%93%7C120.1484,30.2315,%E9%9B%B7%E5%B3%B0%E5%A1%94%7C120.1724,30.2401,%E6%B2%B3%E5%9D%8A%E8%A1%97&src=workbuddy&callnative=1">▶ 查看当天全部点位</a>
+    <span class="small">　灵隐寺 → 法喜寺 → 龙井村 → 苏堤 → 雷峰塔 → 河坊街</span>
+  </div>
+
+  <div class="note"><b>灵隐已预约 10.5 上午场</b>（7:30—12:00），凭身份证原件入园。行程有变须提前一天 17:00 前取消，否则记爽约、限 30 天预约资格。</div>
+</div>
+
+<!-- ================= D4 ================= -->
+<div class="panel" id="p4">
+  <div class="route">
+    <div class="route-hd"><span class="day-tag">D4</span><h2>南宋御街 + 京杭大运河 → 晚航班回京</h2><span class="sum">JD5907 · 21:45 起飞</span></div>
+
+    <div class="stop food">
+      <div class="idx">1</div>
+      <div class="body">
+        <div class="nm"><span class="tm">09:30</span>早餐 · 奎元馆 / 方老大面馆</div>
+        <div class="ds">片儿川、虾爆鳝面</div>
+      </div>
+    </div>
+
+    <div class="stop hotel">
+      <div class="idx">2</div>
+      <div class="body">
+        <div class="nm"><span class="tm">10:00</span>退房 · 行李寄存前台</div>
+        <div class="ds">18:10 回来取</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="idx">3</div>
+      <div class="body">
+        <div class="nm"><span class="tm">10:30</span><a target="_blank" style="color:inherit;text-decoration:none" href="https://uri.amap.com/marker?position=120.1706,30.2440&name=%E5%8D%97%E5%AE%8B%E5%BE%A1%E8%A1%97&coordinate=gaode&src=workbuddy&callnative=1">南宋御街</a></div>
+        <div class="ds">御街午餐 + 文创小店（油纸伞、定胜糕伴手礼）<br>
+        <a target="_blank" href="https://uri.amap.com/navigation?to=120.1706,30.2440,%E5%8D%97%E5%AE%8B%E5%BE%A1%E8%A1%97&mode=car&src=workbuddy&callnative=1">导航去这里 ›</a></div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="idx">4</div>
+      <div class="body">
+        <div class="nm"><span class="tm">11:00</span><a target="_blank" style="color:inherit;text-decoration:none" href="https://uri.amap.com/marker?position=120.1690,30.2368&name=%E8%83%A1%E9%9B%AA%E5%B2%A9%E6%95%85%E5%B1%85&coordinate=gaode&src=workbuddy&callnative=1">胡雪岩故居</a></div>
+        <div class="ds">¥20 · 江南园林天花板，人比西湖少很多<br>
+        <a target="_blank" href="https://uri.amap.com/navigation?to=120.1690,30.2368,%E8%83%A1%E9%9B%AA%E5%B2%A9%E6%95%85%E5%B1%85&mode=car&src=workbuddy&callnative=1">导航去这里 ›</a></div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="idx">5</div>
+      <div class="body">
+        <div class="nm"><span class="tm">14:00</span><a target="_blank" style="color:inherit;text-decoration:none" href="https://uri.amap.com/marker?position=120.1433,30.3195&name=%E6%8B%B1%E5%AE%B8%E6%A1%A5&coordinate=gaode&src=workbuddy&callnative=1">拱宸桥 · 桥西历史文化街区</a></div>
+        <div class="ds">京杭大运河南端终点 · 刀剪剑／伞／扇博物馆（免费）· 小河直街运河边咖啡<br>
+        <a target="_blank" href="https://uri.amap.com/navigation?to=120.1433,30.3195,%E6%8B%B1%E5%AE%B8%E6%A1%A5&mode=car&src=workbuddy&callnative=1">导航去这里 ›</a></div>
+      </div>
+    </div>
+
+    <div class="stop food">
+      <div class="idx">6</div>
+      <div class="body">
+        <div class="nm"><span class="tm">16:45</span>告别宴 · 新白鹿 / 绿茶</div>
+        <div class="ds">蛋黄鸡翅、茶香鸡、宋嫂鱼羹</div>
+      </div>
+    </div>
+
+    <div class="stop hotel">
+      <div class="idx">7</div>
+      <div class="body">
+        <div class="nm"><span class="tm">18:10</span>回酒店取行李</div>
+        <div class="ds">别晚于 18:30 出发去机场</div>
+      </div>
+    </div>
+
+    <div class="stop transit">
+      <div class="idx">8</div>
+      <div class="body">
+        <div class="nm"><span class="tm">18:30</span><a target="_blank" style="color:inherit;text-decoration:none" href="https://uri.amap.com/marker?position=120.1761,30.2461&name=%E4%B8%87%E5%AE%89%E6%A1%A5%E5%9C%B0%E9%93%81%E7%AB%99&coordinate=gaode&src=workbuddy&callnative=1">万安桥站 → 江城路换 7 号线</a></div>
+        <div class="ds">直达萧山机场站约 60 分钟；行李多可打车约 ¥80／40 分钟<br>
+        <a target="_blank" href="https://uri.amap.com/navigation?to=120.4358,30.2363,%E8%90%A7%E5%B1%B1%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BA&mode=car&src=workbuddy&callnative=1">直接导航到机场 ›</a></div>
+      </div>
+    </div>
+
+    <div class="stop transit">
+      <div class="idx">9</div>
+      <div class="body">
+        <div class="nm"><span class="tm">19:30</span><a target="_blank" style="color:inherit;text-decoration:none" href="https://uri.amap.com/marker?position=120.4358,30.2363&name=%E8%90%A7%E5%B1%B1%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BA%20T3&coordinate=gaode&src=workbuddy&callnative=1">萧山机场 T3 值机</a></div>
+        <div class="ds">安检柜台 H14-H23 · 登机口 B18／B19<br>
+        <a target="_blank" href="https://uri.amap.com/navigation?to=120.4358,30.2363,%E8%90%A7%E5%B1%B1%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BA&mode=car&src=workbuddy&callnative=1">导航去这里 ›</a></div>
+      </div>
+    </div>
+
+    <div class="stop transit">
+      <div class="idx">10</div>
+      <div class="body">
+        <div class="nm"><span class="tm">21:45</span><a target="_blank" style="color:inherit;text-decoration:none" href="https://uri.amap.com/marker?position=116.4109,39.5098&name=%E5%8C%97%E4%BA%AC%E5%A4%A7%E5%85%B4%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BA&coordinate=gaode&src=workbuddy&callnative=1">JD5907 → 北京大兴</a></div>
+        <div class="ds">00:05 落地 · 夜间专线大巴 ¥40 或网约车回家 ¥100-150<br>
+        <a target="_blank" href="https://uri.amap.com/navigation?to=116.4109,39.5098,%E5%A4%A7%E5%85%B4%E6%9C%BA%E5%9C%BA&mode=car&src=workbuddy&callnative=1">导航去这里 ›</a></div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sec">当天全部点位</h3>
+  <div class="routeline">
+    <a target="_blank" href="https://uri.amap.com/marker?markers=120.1706,30.2440,%E5%8D%97%E5%AE%8B%E5%BE%A1%E8%A1%97%7C120.1690,30.2368,%E8%83%A1%E9%9B%AA%E5%B2%A9%E6%95%85%E5%B1%85%7C120.1433,30.3195,%E6%8B%B1%E5%AE%B8%E6%A1%A5%7C120.1729,30.2497,%E9%A9%AC%E5%B8%82%E8%A1%97131%E5%8F%B7%7C120.1761,30.2461,%E4%B8%87%E5%AE%89%E6%A1%A5%E7%AB%99%7C120.4358,30.2363,%E8%90%A7%E5%B1%B1%E6%9C%BA%E5%9C%BA&src=workbuddy&callnative=1">▶ 查看当天全部点位</a>
+    <span class="small">　南宋御街 → 胡雪岩故居 → 拱宸桥 → 酒店取行李 → 万安桥 → 萧山机场</span>
+  </div>
+
+  <div class="note"><b>赶飞机日：</b>18:30 必须从酒店出发，最晚不超过 18:50。JD5907 近期平均晚点约 27 分钟起飞，但落地时间基本不变。</div>
+</div>
+
+<!-- ================= 速查 ================= -->
+<h3 class="sec">全部地点速查</h3>
+<div class="grid">
+  <a class="cell" target="_blank" href="https://uri.amap.com/marker?position=118.7928,32.0384&name=%E6%9C%9D%E6%94%BF%E5%AE%BE%E9%A6%86&coordinate=gaode&src=workbuddy&callnative=1"><b>Z+朝政宾馆</b><span>南京 · 住宿</span></a>
+  <a class="cell" target="_blank" href="https://uri.amap.com/marker?position=120.1729,30.2497&name=%E9%A9%AC%E5%B8%82%E8%A1%97131%E5%8F%B7&coordinate=gaode&src=workbuddy&callnative=1"><b>如家精选（马市街）</b><span>杭州 · 住宿</span></a>
+  <a class="cell" target="_blank" href="https://uri.amap.com/marker?position=118.7968,31.9686&name=%E5%8D%97%E4%BA%AC%E5%8D%97%E7%AB%99&coordinate=gaode&src=workbuddy&callnative=1"><b>南京南站</b><span>高铁站</span></a>
+  <a class="cell" target="_blank" href="https://uri.amap.com/marker?position=120.2124,30.2903&name=%E6%9D%AD%E5%B7%9E%E4%B8%9C%E7%AB%99&coordinate=gaode&src=workbuddy&callnative=1"><b>杭州东站</b><span>高铁站</span></a>
+  <a class="cell" target="_blank" href="https://uri.amap.com/marker?position=118.7975,32.0451&name=%E5%8D%97%E4%BA%AC%E6%80%BB%E7%BB%9F%E5%BA%9C&coordinate=gaode&src=workbuddy&callnative=1"><b>总统府</b><span>10.3 · 已预约</span></a>
+  <a class="cell" target="_blank" href="https://uri.amap.com/marker?position=118.7897,32.0196&name=%E8%80%81%E9%97%A8%E4%B8%9C&coordinate=gaode&src=workbuddy&callnative=1"><b>老门东</b><span>10.3 夜</span></a>
+  <a class="cell" target="_blank" href="https://uri.amap.com/marker?position=118.7903,32.0206&name=%E5%A4%AB%E5%AD%90%E5%BA%99%E7%A7%A6%E6%B7%AE%E6%B2%B3&coordinate=gaode&src=workbuddy&callnative=1"><b>夫子庙 · 秦淮河</b><span>10.3 夜</span></a>
+  <a class="cell" target="_blank" href="https://uri.amap.com/marker?position=118.7755,32.0373&name=%E5%8D%97%E4%BA%AC%E6%9C%9D%E5%A4%A9%E5%AE%AB&coordinate=gaode&src=workbuddy&callnative=1"><b>朝天宫</b><span>10.4 上午</span></a>
+  <a class="cell" target="_blank" href="https://uri.amap.com/marker?position=120.1010,30.2400&name=%E7%81%B5%E9%9A%90%E5%AF%BA&coordinate=gaode&src=workbuddy&callnative=1"><b>飞来峰 · 灵隐寺</b><span>10.5 · 已预约</span></a>
+  <a class="cell" target="_blank" href="https://uri.amap.com/marker?position=120.0940,30.2095&name=%E6%B3%95%E5%96%9C%E5%AF%BA&coordinate=gaode&src=workbuddy&callnative=1"><b>法喜寺</b><span>10.5 上午</span></a>
+  <a class="cell" target="_blank" href="https://uri.amap.com/marker?position=120.1090,30.2225&name=%E9%BE%99%E4%BA%95%E6%9D%91&coordinate=gaode&src=workbuddy&callnative=1"><b>龙井村</b><span>10.5 午</span></a>
+  <a class="cell" target="_blank" href="https://uri.amap.com/marker?position=120.1484,30.2315&name=%E9%9B%B7%E5%B3%B0%E5%A1%94&coordinate=gaode&src=workbuddy&callnative=1"><b>雷峰塔</b><span>10.5 黄昏</span></a>
+  <a class="cell" target="_blank" href="https://uri.amap.com/marker?position=120.1498,30.2596&name=%E6%96%AD%E6%A1%A5%E6%AE%8B%E9%9B%AA&coordinate=gaode&src=workbuddy&callnative=1"><b>断桥残雪</b><span>10.4 下午</span></a>
+  <a class="cell" target="_blank" href="https://uri.amap.com/marker?position=120.1610,30.2490&name=%E8%A5%BF%E6%B9%96%E9%9F%B3%E4%B9%90%E5%96%B7%E6%B3%89&coordinate=gaode&src=workbuddy&callnative=1"><b>西湖音乐喷泉</b><span>10.4 夜</span></a>
+  <a class="cell" target="_blank" href="https://uri.amap.com/marker?position=120.1724,30.2401&name=%E6%B2%B3%E5%9D%8A%E8%A1%97&coordinate=gaode&src=workbuddy&callnative=1"><b>河坊街</b><span>10.5 夜</span></a>
+  <a class="cell" target="_blank" href="https://uri.amap.com/marker?position=120.1706,30.2440&name=%E5%8D%97%E5%AE%8B%E5%BE%A1%E8%A1%97&coordinate=gaode&src=workbuddy&callnative=1"><b>南宋御街</b><span>10.6 上午</span></a>
+  <a class="cell" target="_blank" href="https://uri.amap.com/marker?position=120.1690,30.2368&name=%E8%83%A1%E9%9B%AA%E5%B2%A9%E6%95%85%E5%B1%85&coordinate=gaode&src=workbuddy&callnative=1"><b>胡雪岩故居</b><span>10.6 上午</span></a>
+  <a class="cell" target="_blank" href="https://uri.amap.com/marker?position=120.1433,30.3195&name=%E6%8B%B1%E5%AE%B8%E6%A1%A5&coordinate=gaode&src=workbuddy&callnative=1"><b>拱宸桥</b><span>10.6 下午</span></a>
+  <a class="cell" target="_blank" href="https://uri.amap.com/marker?position=120.4358,30.2363&name=%E8%90%A7%E5%B1%B1%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BA&coordinate=gaode&src=workbuddy&callnative=1"><b>萧山机场 T3</b><span>10.6 晚</span></a>
+  <a class="cell" target="_blank" href="https://uri.amap.com/marker?position=116.4109,39.5098&name=%E5%8C%97%E4%BA%AC%E5%A4%A7%E5%85%B4%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BA&coordinate=gaode&src=workbuddy&callnative=1"><b>北京大兴机场</b><span>落地</span></a>
+</div>
+
+<footer>
+全部链接使用<b>高德地图</b>，已内置坐标（GCJ-02），定位精确。手机端点击会尝试调起高德 App；<br>
+若在微信／QQ 内置浏览器中无法调起，请点右上角「⋯」选择「在浏览器打开」。<br>
+行程详情见「南京杭州4日行程_定稿版」。
+</footer>
+
+<script>
+(function(){
+  var tabs = document.querySelectorAll('.tab');
+  var panels = document.querySelectorAll('.panel');
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      tabs.forEach(function(x){ x.classList.remove('on'); });
+      panels.forEach(function(x){ x.classList.remove('on'); });
+      t.classList.add('on');
+      var target = document.getElementById(t.dataset.p);
+      if(target) target.classList.add('on');
+      var y = document.querySelector('.tabs').offsetTop - 6;
+      if(window.scrollY > y) window.scrollTo({top:y, behavior:'smooth'});
+    });
+  });
+})();
+</script>
+
+<a href="index.html" style="position:fixed;left:14px;bottom:14px;z-index:50;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(13,19,38,.92);border:1px solid rgba(0,242,254,.35);color:#67e8f9;font-size:13px;line-height:1;text-decoration:none;box-shadow:0 10px 26px -16px rgba(0,0,0,.8);backdrop-filter:blur(8px)">‹ 行走专栏</a>
+
+</body>
+</html>
