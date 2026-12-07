@@ -1004,7 +1004,47 @@
       }
     ];
 
+    const TRAVEL_TRIPS = [
+      {
+        city: '南京 + 杭州 · 4 日行程',
+        tag: '本期行程',
+        season: '2026.10.3 — 10.6',
+        desc: '逐日时间表、城际班次、住宿与预算明细，一页看完整个计划。',
+        gradient: 'from-cyan-500/30 via-purple-600/30 to-pink-500/30',
+        icon: 'fa-route',
+        href: './luxing/南京杭州4日行程_定稿版.html'
+      },
+      {
+        city: '南京 + 杭州 · 高德导航',
+        tag: '一键导航',
+        season: 'D1 — D4',
+        desc: '按天分组的全部点位，点地名直接唤起高德规划路线。',
+        gradient: 'from-teal-500/30 via-cyan-600/30 to-blue-500/30',
+        icon: 'fa-map-location-dot',
+        href: './luxing/南京杭州行程导航图.html'
+      }
+    ];
+
     function renderTravelModule() {
+      const tripCardsHtml = TRAVEL_TRIPS.map(trip => `
+        <a href="${trip.href}" target="_blank" rel="noopener noreferrer"
+          class="group rounded-2xl border border-white/10 bg-white/[0.03] overflow-hidden flex flex-col justify-between hover:border-neonCyan/50 transition-all">
+          <div class="h-28 bg-gradient-to-br ${trip.gradient} p-4 flex items-end justify-between relative">
+            <i class="fa-solid ${trip.icon} text-4xl text-white/25 absolute right-4 top-4"></i>
+            <span class="px-2.5 py-1 rounded-lg bg-black/50 backdrop-blur-md text-[11px] font-mono text-neonCyan border border-neonCyan/30">
+              ${trip.tag}
+            </span>
+            <span class="text-[11px] font-mono text-white/80 bg-black/40 px-2 py-0.5 rounded">
+              ${trip.season}
+            </span>
+          </div>
+          <div class="p-4">
+            <h4 class="font-bold text-white text-base mb-1.5 group-hover:text-neonCyan transition-colors">${trip.city}</h4>
+            <p class="text-xs text-slate-400 leading-relaxed">${trip.desc}</p>
+          </div>
+        </a>
+      `).join('');
+
       const cardsHtml = TRAVEL_SPOTS.map(spot => `
         <div class="rounded-2xl border border-white/10 bg-white/[0.03] overflow-hidden flex flex-col justify-between hover:border-neonCyan/50 transition-all">
           <div class="h-28 bg-gradient-to-br ${spot.gradient} p-4 flex items-end justify-between relative">
@@ -1034,6 +1074,7 @@
       return `
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${tripCardsHtml}
             ${cardsHtml}
           </div>
           <div class="rounded-2xl border border-white/10 bg-black/30 p-5 flex flex-col justify-between">
@@ -1058,10 +1099,6 @@
                   添加
                 </button>
               </div>
-              <a href="./luxing/" target="_blank" rel="noopener noreferrer"
-                class="mt-3 flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-neonCyan/10 text-neonCyan border border-neonCyan/30 text-xs font-semibold hover:bg-neonCyan/20 transition-colors">
-                <i class="fa-solid fa-earth-asia"></i> 打开南京杭州旅行专栏
-              </a>
             </div>
           </div>
         </div>
@@ -1075,10 +1112,18 @@
       const list = document.getElementById('travel-checklist');
       const label = document.createElement('label');
       label.className = 'flex items-center gap-3 p-2.5 rounded-xl bg-white/5 hover:bg-white/10 cursor-pointer transition-colors';
-      label.innerHTML = `<input type="checkbox" class="accent-cyan-400 w-4 h-4 rounded"><span class="text-xs text-slate-200"></span>`;
+      label.innerHTML = `
+        <input type="checkbox" class="accent-cyan-400 w-4 h-4 rounded shrink-0">
+        <span class="text-xs text-slate-200 flex-1 min-w-0 break-words"></span>
+        <button type="button" title="删除" aria-label="删除"
+          onclick="event.preventDefault(); event.stopPropagation(); this.closest('label').remove();"
+          class="shrink-0 w-5 h-5 grid place-items-center rounded-md text-slate-500 hover:text-neonPink hover:bg-neonPink/10 transition-colors">
+          <i class="fa-solid fa-xmark text-[11px]"></i>
+        </button>`;
       label.querySelector('span').textContent = val;
       list.appendChild(label);
       input.value = '';
+      input.focus();
     }
 
     /* --------------------------------------------------------------------------
