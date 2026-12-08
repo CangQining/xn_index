@@ -558,7 +558,7 @@
               </div>
               <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-amber-500/10 text-amber-300 border border-amber-500/30 flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-                筹备中
+                已上线
               </span>
             </div>
             <h3 class="text-xl font-bold text-white group-hover:text-amber-300 transition-colors mb-2">
@@ -569,9 +569,9 @@
             </p>
           </div>
           <div class="tilt-card-inner pt-4 mt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono">
-            <span class="text-slate-400"><i class="fa-solid fa-bookmark mr-1.5"></i>敬请期待</span>
+            <span class="text-slate-400"><i class="fa-solid fa-bookmark mr-1.5"></i>1 部作品</span>
             <span class="text-slate-500 font-semibold">
-              即将上线
+              陌路
             </span>
           </div>
         </div>
@@ -651,6 +651,35 @@
   </div>
 
   <!-- ==========================================================================
+       模态框 3：小说专属内容提醒
+       ========================================================================== -->
+  <div id="novel-warning-modal" class="modal-backdrop fixed inset-0 z-[60] bg-black/85 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('novel-warning-modal')">
+    <div class="modal-content w-full max-w-md neon-border-wrap">
+      <div class="bg-[#080d1e] rounded-[18px] p-6 sm:p-8 relative overflow-hidden">
+        <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-amber-500/15 blur-3xl"></div>
+        <div class="relative">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400/20 to-orange-600/20 border border-amber-400/40 flex items-center justify-center text-amber-400 text-2xl mb-5 shadow-[0_0_20px_rgba(245,158,11,0.2)]">
+            <i class="fa-solid fa-lock"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl text-white mb-2">专属内容提醒</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            《陌路》为授权用户专属内容，仅限已通过身份验证的用户访问。非授权用户无法打开。
+          </p>
+          <p class="text-[11px] text-slate-500 font-mono mt-3">AUTHORIZED ACCESS ONLY // CLOUDFLARE ACCESS</p>
+          <div class="flex gap-3 mt-6">
+            <button onclick="closeModal('novel-warning-modal')" class="flex-1 px-4 py-2.5 rounded-xl border border-white/10 text-slate-300 hover:text-white hover:bg-white/5 transition-colors text-sm">
+              取消
+            </button>
+            <a href="./molu/" class="flex-1 px-4 py-2.5 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-200 hover:bg-amber-500/30 transition-colors text-sm font-semibold text-center">
+              进入书库
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
        核心交互脚本
        ========================================================================== -->
   <script>
@@ -660,6 +689,10 @@
     let currentEngine = DEFAULT_ENGINE;
 
     function jumpToServer(key) {
+      if (key === 'novel') {
+        openModuleModal('novel');
+        return;
+      }
       const url = NODE_LINKS[key];
       if (!url) {
         showToast('这个模块还在筹备中，敬请期待', 'info');
@@ -745,7 +778,7 @@
       { name: '扫雷', desc: '经典排雷挑战', url: './spider.html', icon: 'fa-bomb', keywords: '游戏 扫雷 minesweeper' },
       { name: 'EmojiCipher', desc: '表情符号加密工具', url: './emj.html', icon: 'fa-face-smile-wink', keywords: '工具 emoji 加密 cipher' },
       { name: '聊天室', desc: '在线聊天', server: 'im', icon: 'fa-comments', keywords: 'im 聊天 聊天室 chat' },
-      { name: '小说', desc: '即将上线', server: 'novel', icon: 'fa-book-journal-whills', keywords: '小说 阅读 书库 novel' },
+      { name: '小说', desc: '专属书库 · 授权阅读', server: 'novel', icon: 'fa-book-journal-whills', keywords: '小说 阅读 书库 novel 陌路' },
       { name: '视频', desc: '即将上线', server: 'video', icon: 'fa-film', keywords: '视频 电影 影音 video' }
     ];
 
@@ -961,9 +994,53 @@
         subEl.textContent = 'UTILITY MATRIX // 本地安全计算';
         bodyEl.innerHTML = renderToolsModule();
         generatePassword();
+      } else if (type === 'novel') {
+        iconEl.innerHTML = '<i class="fa-solid fa-book-journal-whills"></i>';
+        titleEl.textContent = '星际书库 · 作品列表';
+        subEl.textContent = 'NOVEL ARCHIVE // AUTHORIZED CONTENT';
+        bodyEl.innerHTML = renderNovelModule();
       }
 
       document.getElementById('module-modal').classList.add('active');
+    }
+
+    function renderNovelModule() {
+      return `
+        <div class="space-y-3">
+          <button onclick="openNovelWarning()" class="w-full text-left group flex items-center gap-4 p-4 rounded-2xl border border-amber-400/30 bg-amber-500/[0.06] hover:bg-amber-500/[0.12] hover:border-amber-400/60 transition-all">
+            <div class="w-14 h-16 rounded-xl bg-gradient-to-br from-amber-400/30 via-orange-600/20 to-rose-600/20 border border-amber-400/30 flex items-center justify-center text-amber-300 text-xl shrink-0 shadow-[0_0_20px_rgba(245,158,11,0.15)]">
+              <i class="fa-solid fa-book-journal-whills"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2">
+                <h4 class="text-white font-bold text-base">陌路</h4>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-amber-500/15 text-amber-300 border border-amber-500/30">专属</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-1">授权用户专属书库 · 7 个专辑</p>
+            </div>
+            <i class="fa-solid fa-chevron-right text-slate-500 group-hover:text-amber-300 transition-colors"></i>
+          </button>
+
+          <div class="flex items-center gap-4 p-4 rounded-2xl border border-white/5 bg-white/[0.02] opacity-60">
+            <div class="w-14 h-16 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-600 text-xl shrink-0">
+              <i class="fa-solid fa-plus"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h4 class="text-slate-400 font-semibold text-sm">更多作品</h4>
+              <p class="text-xs text-slate-600 mt-1">预留位 · 筹备中</p>
+            </div>
+            <span class="text-[10px] font-mono text-slate-600">SOON</span>
+          </div>
+        </div>
+        <p class="text-[11px] text-slate-500 font-mono mt-4">
+          <i class="fa-solid fa-lock mr-1.5 text-amber-500/70"></i>
+          当前仅开放《陌路》，其余作品将陆续上线。
+        </p>
+      `;
+    }
+
+    function openNovelWarning() {
+      document.getElementById('novel-warning-modal').classList.add('active');
     }
 
     /* --------------------------------------------------------------------------
