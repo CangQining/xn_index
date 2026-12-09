@@ -142,7 +142,10 @@ img{display:block}
 .album:hover .cover img{transform:scale(1.05)}
 .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 38%,rgba(6,9,19,.9))}
 .noimg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;
-  color:var(--cyan);background:linear-gradient(135deg,rgba(0,242,254,.14),rgba(123,44,191,.22))}
+  color:var(--cyan);background:linear-gradient(135deg,rgba(0,242,254,.14),rgba(123,44,191,.22));
+  white-space:nowrap;overflow:hidden;line-height:1;letter-spacing:.02em}
+.r-cover .noimg{font-size:20px;letter-spacing:0}
+.ri-cover .noimg{font-size:17px;letter-spacing:0}
 .a-count{position:absolute;right:10px;top:10px;z-index:1;font-family:var(--mono);font-size:10px;letter-spacing:.06em;
   padding:3px 9px;border-radius:999px;color:var(--cyan);background:rgba(6,9,19,.72);border:1px solid rgba(0,242,254,.3)}
 .a-body{padding:13px 15px 15px}
