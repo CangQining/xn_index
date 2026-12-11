@@ -253,6 +253,17 @@ html[data-theme="dark"] .tbtn .sun{display:none}
 .foot b{color:var(--ink);font-weight:700}
 .foot .dot{width:4px;height:4px;border-radius:50%;background:var(--muted);display:inline-block;margin:0 8px;vertical-align:middle}
 
+/* ---------- 角落联系方式 ---------- */
+.contact{
+  position:fixed;left:14px;bottom:14px;z-index:40;
+  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  color:var(--muted);opacity:.45;background:var(--card);
+  border:1px solid var(--line);
+  transition:opacity .2s,color .2s,transform .2s,border-color .2s;
+}
+.contact:hover{opacity:1;color:var(--accent);border-color:var(--line-strong);transform:translateY(-2px)}
+.contact svg{width:15px;height:15px}
+
 /* ---------- 动效 ---------- */
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
 .reveal.in{opacity:1;transform:none}
@@ -331,11 +342,16 @@ html[data-theme="dark"] .tbtn .sun{display:none}
   </div>
 </main>
 
+<a class="contact" href="mailto:752135138@qq.com" title="联系我 · 752135138@qq.com" aria-label="联系我：752135138@qq.com">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+</a>
+
 <noscript>
   <div class="wrap" style="padding:24px 24px 60px;color:#6d6a76">
     需要启用 JavaScript 才能查看完整索引。你也可以直接访问：<br>
     <a href="./luxing/">行走专栏</a> ·
     陌路作品集（私有，授权后访问） ·
+    <a href="./sharebooks/najiurangtamenbaohanzhongshen/">那就让她们抱憾终身</a> ·
     <a href="./mikutap_local/">Mikutap</a> ·
     <a href="./minesweeper_falling/">俄罗斯方块</a> ·
     <a href="./spider.html">扫雷</a> ·
@@ -370,7 +386,7 @@ var PRIVATE_READER_URL='';
 
 var SECTIONS=[
   {id:'column', no:'01', title:'专栏', en:'COLUMN', note:'成体系的主题内容，按栏目整理。'},
-  {id:'works',  no:'02', title:'作品', en:'WORKS',  note:'私有归档，托管在独立服务器，需授权访问。'},
+  {id:'works',  no:'02', title:'作品', en:'WORKS',  note:'公开书库直接阅读；《陌路》为私有归档，托管在独立服务器，需授权访问。'},
   {id:'games',  no:'03', title:'游戏', en:'PLAY',   note:'浏览器里点开就能玩，支持键盘与触屏。'},
   {id:'tools',  no:'04', title:'工具', en:'TOOLS',  note:'需要时会用上的小东西。'}
 ];
@@ -393,6 +409,12 @@ var PROJECTS=[
     href:PRIVATE_READER_URL, private:true, icon:'book', glyph:'读',
     theme:['#7c5cff','#4b2fd6'], tags:['7 个专辑','733 篇','授权访问'],
     feature:true, num:'733 篇'
+  },
+  {
+    section:'works', title:'那就让她们抱憾终身', kind:'NOVEL',
+    desc:'公开阅读的书库，支持章节目录与全文检索，点开即可读。',
+    href:'./sharebooks/najiurangtamenbaohanzhongshen/', icon:'book', glyph:'憾', wide:true,
+    theme:['#10b981','#065f46'], tags:['公开书库','全文检索']
   },
   {
     section:'games', title:'Mikutap', kind:'MUSIC',
@@ -502,8 +524,8 @@ SECTIONS.forEach(function(sec){
 });
 
 /* ---------- 顶部统计 ---------- */
-/* 阅读归档总篇数：专辑增减时同步修改这里，以及 works 卡片的介绍文字 */
-var chapters=733;
+/* 作品总篇数：陌路 733 篇 + 公开书库 1812 章 */
+var chapters=2545;
 document.getElementById('stats').innerHTML=
   '<div class="stat"><b>'+PROJECTS.length+'</b><span>个项目</span></div>'+
   '<div class="stat"><b>'+SECTIONS.length+'</b><span>个分类</span></div>'+
