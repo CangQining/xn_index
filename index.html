@@ -453,11 +453,11 @@
               星海漫游 · 旅游志
             </h3>
             <p class="text-sm text-slate-400 leading-relaxed mb-5">
-              精选目的地灵感库与行前清单，内含南京杭州旅行专栏入口。
+              精选目的地灵感库、行前清单，内含行迹 Trace 旅行记录 App 与南京杭州专栏入口。
             </p>
           </div>
           <div class="tilt-card-inner pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono">
-            <span class="text-slate-400"><i class="fa-solid fa-compass text-neonCyan mr-1.5"></i>旅行专栏 · 2 篇行程</span>
+            <span class="text-slate-400"><i class="fa-solid fa-compass text-neonCyan mr-1.5"></i>App · 2 篇行程</span>
             <span class="text-neonCyan font-semibold group-hover:translate-x-1 transition-transform">
               进入探索 <i class="fa-solid fa-chevron-right ml-1"></i>
             </span>
@@ -1102,6 +1102,15 @@
 
     const TRAVEL_TRIPS = [
       {
+        city: '行迹 Trace · 旅行记录 App',
+        tag: '我的 App',
+        season: 'v0.27.0',
+        desc: '本地优先的旅行记录 App：拍照/视频/文字随手记，AI 整理成游记，可导出分享。查看介绍并下载 APK。',
+        gradient: 'from-emerald-500/30 via-teal-600/30 to-cyan-500/30',
+        icon: 'fa-mountain-sun',
+        href: './travel-app/'
+      },
+      {
         city: '南京 + 杭州 · 4 日行程',
         tag: '本期行程',
         season: '2026.10.3 — 10.6',
@@ -1122,12 +1131,14 @@
     ];
 
     function renderTravelModule() {
-      const tripCardsHtml = TRAVEL_TRIPS.map(trip => `
+      const tripCardsHtml = TRAVEL_TRIPS.map(trip => {
+        const featured = trip.tag === '我的 App';
+        return `
         <a href="${trip.href}" target="_blank" rel="noopener noreferrer"
-          class="group rounded-2xl border border-white/10 bg-white/[0.03] overflow-hidden flex flex-col justify-between hover:border-neonCyan/50 transition-all">
+          class="group rounded-2xl border ${featured ? 'border-emerald-400/50 bg-emerald-500/[0.07] shadow-[0_0_30px_-12px_rgba(16,185,129,.55)]' : 'border-white/10 bg-white/[0.03]'} overflow-hidden flex flex-col justify-between hover:border-neonCyan/50 transition-all">
           <div class="h-28 bg-gradient-to-br ${trip.gradient} p-4 flex items-end justify-between relative">
-            <i class="fa-solid ${trip.icon} text-4xl text-white/25 absolute right-4 top-4"></i>
-            <span class="px-2.5 py-1 rounded-lg bg-black/50 backdrop-blur-md text-[11px] font-mono text-neonCyan border border-neonCyan/30">
+            <i class="fa-solid ${trip.icon} text-4xl ${featured ? 'text-emerald-200/40' : 'text-white/25'} absolute right-4 top-4"></i>
+            <span class="px-2.5 py-1 rounded-lg bg-black/50 backdrop-blur-md text-[11px] font-mono ${featured ? 'text-emerald-300 border-emerald-400/40' : 'text-neonCyan border-neonCyan/30'} border">
               ${trip.tag}
             </span>
             <span class="text-[11px] font-mono text-white/80 bg-black/40 px-2 py-0.5 rounded">
@@ -1135,11 +1146,12 @@
             </span>
           </div>
           <div class="p-4">
-            <h4 class="font-bold text-white text-base mb-1.5 group-hover:text-neonCyan transition-colors">${trip.city}</h4>
+            <h4 class="font-bold text-base mb-1.5 transition-colors ${featured ? 'text-emerald-100 group-hover:text-emerald-300' : 'text-white group-hover:text-neonCyan'}">${trip.city}</h4>
             <p class="text-xs text-slate-400 leading-relaxed">${trip.desc}</p>
           </div>
         </a>
-      `).join('');
+      `;
+      }).join('');
 
       const cardsHtml = TRAVEL_SPOTS.map(spot => `
         <div class="rounded-2xl border border-white/10 bg-white/[0.03] overflow-hidden flex flex-col justify-between hover:border-neonCyan/50 transition-all">

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>行迹 Trace · 旅行记录 App | 星海漫游</title>
+<meta name="description" content="行迹 Trace —— 把旅途中的片段，变成属于你的故事。本地优先的旅行记录 App，拍照/视频/文字快速记录，AI 辅助整理，一键生成游记，导出 .trace 分享。" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230f6e56'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E8%A1%8C%3C/text%3E%3C/svg%3E" />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'PingFang SC', 'Microsoft YaHei', 'system-ui', 'sans-serif'],
+          display: ['Orbitron', 'sans-serif'],
+          mono: ['JetBrains Mono', 'monospace'],
+        },
+        colors: {
+          void: '#060913',
+          neonCyan: '#00f2fe',
+          neonPurple: '#7b2cbf',
+          neonPink: '#ff007f',
+          leaf: '#4a9d7f',
+        }
+      }
+    }
+  }
+</script>
+<style>
+  :root{ --bg-void:#060913; --neon-cyan:#00f2fe; --leaf:#4a9d7f; }
+  *{ box-sizing:border-box; scrollbar-width:thin; scrollbar-color:#4a9d7f #060913; }
+  html{ scroll-behavior:smooth; }
+  body{ background:var(--bg-void); color:#e2e8f0; overflow-x:hidden; font-family:Inter,'PingFang SC','Microsoft YaHei',system-ui,sans-serif; }
+  .glass-panel{ background:rgba(13,19,38,.65); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,.08); box-shadow:0 8px 32px rgba(0,0,0,.45); }
+  .orb{ position:fixed; border-radius:50%; filter:blur(120px); z-index:0; pointer-events:none; opacity:.30; animation:floatOrb 18s ease-in-out infinite alternate; }
+  .orb-a{ width:520px; height:520px; background:radial-gradient(circle,#4a9d7f,transparent 70%); top:-140px; left:-120px; }
+  .orb-b{ width:460px; height:460px; background:radial-gradient(circle,var(--neon-cyan),transparent 70%); bottom:-140px; right:-120px; animation-delay:-6s; }
+  @keyframes floatOrb{ 0%{transform:translate(0,0) scale(1)} 100%{transform:translate(30px,-24px) scale(1.12)} }
+  .brand-text{ background:linear-gradient(100deg,#d8f3e6 0%,#7fe0b6 45%,var(--neon-cyan) 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+  .btn-glow{ box-shadow:0 10px 40px -10px rgba(74,157,127,.75); transition:transform .2s ease, box-shadow .2s ease; }
+  .btn-glow:hover{ transform:translateY(-3px); box-shadow:0 18px 50px -10px rgba(74,157,127,.95); }
+  .feat-card{ transition:transform .25s ease, border-color .25s ease, background .25s ease; }
+  .feat-card:hover{ transform:translateY(-6px); border-color:rgba(74,157,127,.6); background:rgba(74,157,127,.07); }
+  .shot-wrap{ transition:transform .3s ease; }
+  .shot-wrap:hover{ transform:scale(1.012); }
+  .fade-up{ opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
+  .fade-up.in{ opacity:1; transform:translateY(0); }
+  .mono{ font-family:'JetBrains Mono',monospace; }
+</style>
+</head>
+<body class="min-h-screen">
+
+<div class="orb orb-a"></div>
+<div class="orb orb-b"></div>
+
+<!-- 顶部导航 -->
+<header class="relative z-10 max-w-6xl mx-auto px-5 py-6 flex items-center justify-between">
+  <a href="../index.html" class="flex items-center gap-2.5 text-slate-300 hover:text-white transition-colors">
+    <i class="fa-solid fa-arrow-left text-sm"></i>
+    <span class="text-sm mono">返回数字枢纽</span>
+  </a>
+  <span class="mono text-[11px] text-leaf border border-leaf/30 px-2.5 py-1 rounded-full">v0.27.0 · Android</span>
+</header>
+
+<main class="relative z-10 max-w-6xl mx-auto px-5 pb-24">
+
+  <!-- Hero -->
+  <section class="fade-up pt-8 md:pt-14 text-center">
+    <div class="inline-flex items-center gap-2 mono text-[11px] text-neonCyan border border-neonCyan/30 bg-neonCyan/5 px-3 py-1.5 rounded-full mb-6">
+      <i class="fa-solid fa-mountain-sun"></i> TRAVEL · RECORD · CREATE
+    </div>
+    <div class="w-20 h-20 mx-auto mb-6 rounded-3xl bg-gradient-to-br from-leaf/30 to-emerald-700/20 border border-leaf/40 grid place-items-center shadow-[0_0_40px_rgba(74,157,127,.35)]">
+      <i class="fa-solid fa-mountain-sun text-4xl text-leaf"></i>
+    </div>
+    <h1 class="font-display text-4xl md:text-6xl font-black tracking-tight mb-3">
+      <span class="brand-text">行迹 Trace</span>
+    </h1>
+    <p class="text-slate-300 text-base md:text-lg mb-3">把旅途中的片段，变成属于你的故事</p>
+    <p class="text-slate-500 text-sm max-w-2xl mx-auto leading-relaxed mb-9">
+      一款本地优先的旅行记录 App。随手拍下照片、视频与文字，AI 帮你整理成游记，一键导出分享。无需登录，离线可用，数据都留在你自己的手机里。
+    </p>
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+      <a href="./xingji-trace-v0.27.0.apk" download
+         class="btn-glow inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-leaf hover:bg-emerald-500 text-white font-bold text-sm">
+        <i class="fa-solid fa-download"></i> 下载 APK · v0.27.0
+      </a>
+      <a href="#features"
+         class="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 font-semibold text-sm transition-colors">
+        了解功能 <i class="fa-solid fa-arrow-down"></i>
+      </a>
+    </div>
+    <p class="mono text-[11px] text-slate-600 mt-4">Android 8.0+ · 安装时请允许「未知来源」</p>
+  </section>
+
+  <!-- 功能亮点 -->
+  <section id="features" class="fade-up pt-20 md:pt-24">
+    <div class="flex items-end justify-between mb-8">
+      <div>
+        <p class="mono text-xs text-leaf mb-2">// CORE FEATURES</p>
+        <h2 class="font-display text-2xl md:text-3xl font-bold text-white">旅途中的每一步，都被好好记录</h2>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+      <div class="feat-card glass-panel rounded-2xl p-5">
+        <div class="w-11 h-11 rounded-xl bg-leaf/15 border border-leaf/30 grid place-items-center text-leaf text-lg mb-4"><i class="fa-solid fa-house-laptop"></i></div>
+        <h3 class="font-bold text-white text-sm mb-1.5">当前旅行优先</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">打开就是进行中的旅程，今日记录一目了然，一键开始记录。</p>
+      </div>
+
+      <div class="feat-card glass-panel rounded-2xl p-5">
+        <div class="w-11 h-11 rounded-xl bg-neonCyan/10 border border-neonCyan/30 grid place-items-center text-neonCyan text-lg mb-4"><i class="fa-solid fa-camera-retro"></i></div>
+        <h3 class="font-bold text-white text-sm mb-1.5">快速记录 · 多种方式</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">拍照、视频、文字、语音随心记，自动归到当前旅行与时刻。</p>
+      </div>
+
+      <div class="feat-card glass-panel rounded-2xl p-5">
+        <div class="w-11 h-11 rounded-xl bg-purple-500/10 border border-purple-400/30 grid place-items-center text-purple-300 text-lg mb-4"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+        <h3 class="font-bold text-white text-sm mb-1.5">AI 辅助整理</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">按时间线浏览素材，AI 帮你梳理行程要点，创作更轻松。</p>
+      </div>
+
+      <div class="feat-card glass-panel rounded-2xl p-5">
+        <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-400/30 grid place-items-center text-amber-300 text-lg mb-4"><i class="fa-solid fa-book-open-reader"></i></div>
+        <h3 class="font-bold text-white text-sm mb-1.5">一键生成游记</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">选好风格即可生成专属游记，可编辑、可润色，成品直接分享。</p>
+      </div>
+
+      <div class="feat-card glass-panel rounded-2xl p-5">
+        <div class="w-11 h-11 rounded-xl bg-rose-500/10 border border-rose-400/30 grid place-items-center text-rose-300 text-lg mb-4"><i class="fa-solid fa-share-nodes"></i></div>
+        <h3 class="font-bold text-white text-sm mb-1.5">.trace 分享导出</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">一键导出 .trace 文件，把整段旅行打包分享给好友。</p>
+      </div>
+
+      <div class="feat-card glass-panel rounded-2xl p-5">
+        <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-400/30 grid place-items-center text-emerald-300 text-lg mb-4"><i class="fa-solid fa-shield-heart"></i></div>
+        <h3 class="font-bold text-white text-sm mb-1.5">本地优先 · 隐私安心</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">无需账号，数据存在本机，离线也能记录与回看。</p>
+      </div>
+
+      <div class="feat-card glass-panel rounded-2xl p-5">
+        <div class="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-400/30 grid place-items-center text-sky-300 text-lg mb-4"><i class="fa-solid fa-route"></i></div>
+        <h3 class="font-bold text-white text-sm mb-1.5">行程与地图</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">规划点位、导航路线、记录足迹，行程与回忆放在一起。</p>
+      </div>
+
+      <div class="feat-card glass-panel rounded-2xl p-5">
+        <div class="w-11 h-11 rounded-xl bg-teal-500/10 border border-teal-400/30 grid place-items-center text-teal-300 text-lg mb-4"><i class="fa-solid fa-sliders"></i></div>
+        <h3 class="font-bold text-white text-sm mb-1.5">我的 · 管理与设置</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">管理旅行与作品，导入导出记录，个性化设置都在这里。</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 界面设计稿 -->
+  <section class="fade-up pt-20 md:pt-24">
+    <div class="mb-8">
+      <p class="mono text-xs text-neonCyan mb-2">// UI PREVIEW</p>
+      <h2 class="font-display text-2xl md:text-3xl font-bold text-white">界面一览</h2>
+      <p class="text-sm text-slate-500 mt-2">记录详情页的多种形态 · 空状态 / 加载 / 失败 / 图文混排</p>
+    </div>
+    <div class="shot-wrap glass-panel rounded-3xl overflow-hidden p-3 md:p-5 mb-8">
+      <img src="./design-screens.png" alt="行迹 Trace 记录界面设计稿" loading="lazy"
+           class="w-full rounded-2xl border border-white/5" />
+    </div>
+
+    <div class="mb-6 mt-14">
+      <p class="mono text-xs text-purple-300 mb-2">// FLOW BOARD</p>
+      <h2 class="font-display text-2xl md:text-3xl font-bold text-white">创作流程</h2>
+      <p class="text-sm text-slate-500 mt-2">从记录到分享：首页 → 快速记录 → 素材整理 → 生成游记 → 编辑 → 导出 → 导入 → 我的</p>
+    </div>
+    <div class="shot-wrap glass-panel rounded-3xl overflow-hidden p-3 md:p-5">
+      <img src="./design-flow.png" alt="行迹 Trace 旅行记录创作流程展板" loading="lazy"
+           class="w-full rounded-2xl border border-white/5" />
+    </div>
+  </section>
+
+  <!-- 下载 CTA -->
+  <section class="fade-up pt-20 md:pt-24">
+    <div class="glass-panel rounded-3xl p-8 md:p-12 text-center relative overflow-hidden">
+      <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-leaf/10 blur-3xl"></div>
+      <i class="fa-solid fa-download text-3xl text-leaf mb-5"></i>
+      <h2 class="font-display text-2xl md:text-3xl font-bold text-white mb-3">带上行迹，出发吧</h2>
+      <p class="text-sm text-slate-400 mb-7">把每一段旅途，都变成可以回看、可以分享的故事。</p>
+      <a href="./xingji-trace-v0.27.0.apk" download
+         class="btn-glow inline-flex items-center gap-2.5 px-9 py-4 rounded-2xl bg-leaf hover:bg-emerald-500 text-white font-bold text-sm">
+        <i class="fa-solid fa-download"></i> 下载 APK · v0.27.0
+      </a>
+      <p class="mono text-[11px] text-slate-600 mt-5">文件约 3 MB · 适用于 Android 8.0 及以上</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="relative z-10 border-t border-white/5 py-8 text-center">
+  <p class="text-xs text-slate-600 mono">行迹 Trace · Travel / Record / Create &nbsp;—&nbsp; <a href="../index.html" class="hover:text-leaf transition-colors">aozakining · CYBER NEXUS</a></p>
+</footer>
+
+<script>
+  // 滚动淡入
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
