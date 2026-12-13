@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+
+<meta charset="UTF-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>绝区零 FES + ZLIVE · 28 号中午到 · 9天行程</title>
+<style>
+  :root{
+    --bg:#f6f4ef;--card:#fff;--ink:#26231f;--ink-2:#5c554c;--ink-3:#8d857a;
+    --line:#e6e0d6;--accent:#1f6f5c;--accent-soft:#e3efe9;
+    --warm:#c4693c;--warm-soft:#f8ece4;--blue:#3c6e9c;--blue-soft:#e7eef5;
+    --pink:#a84f6b;--pink-soft:#f9ecf0;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",-apple-system,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.65;
+    -webkit-font-smoothing:antialiased;padding:0 0 80px;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px;}
+
+  header{padding:44px 0 26px;border-bottom:1px solid var(--line);margin-bottom:28px;}
+  .kicker{font-size:12px;letter-spacing:.18em;color:var(--ink-3);text-transform:uppercase;margin-bottom:10px;}
+  h1{font-size:29px;line-height:1.32;font-weight:700;letter-spacing:-.01em;}
+  h1 span{color:var(--pink);}
+  .sub{margin-top:12px;color:var(--ink-2);font-size:14.5px;}
+
+  .verdict{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;margin-bottom:22px;box-shadow:0 1px 2px rgba(0,0,0,.03);}
+  .verdict h2{font-size:15px;color:var(--accent);letter-spacing:.04em;margin-bottom:10px;font-weight:600;}
+  .verdict p{font-size:15px;color:var(--ink);}
+  .verdict p + p{margin-top:9px;}
+  .verdict .hl{background:linear-gradient(transparent 62%,var(--accent-soft) 62%);font-weight:600;padding:0 2px;}
+  .verdict .hl-w{background:linear-gradient(transparent 62%,var(--warm-soft) 62%);font-weight:600;padding:0 2px;}
+  .verdict .note{margin-top:11px;font-size:13.5px;color:var(--ink-3);}
+
+  .fes{background:linear-gradient(135deg,#fbf6f8,#f5f2ee);border:1px solid #e7d8de;
+    border-radius:var(--radius);padding:22px 24px;margin-bottom:22px;}
+  .fes-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px;}
+  .fes-head h2{font-size:16px;font-weight:700;color:var(--pink);}
+  .fes-head span{font-size:12px;color:var(--ink-3);}
+  .fes .lead{font-size:13.5px;color:var(--ink-2);margin-bottom:14px;}
+  .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:13.5px;}
+  .fgrid div{color:var(--ink-2);}
+  .fgrid b{font-weight:600;display:block;font-size:11.5px;letter-spacing:.04em;color:var(--ink-3);margin-bottom:1px;}
+  .fnote{margin-top:14px;padding-top:13px;border-top:1px dashed #e0ccd4;font-size:13px;color:#7d5c68;}
+  .fnote b{color:var(--pink);}
+  .fnote li{margin:5px 0 5px 17px;}
+
+  .route{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 24px 24px;margin-bottom:22px;}
+  .route-title{font-size:13px;color:var(--ink-3);letter-spacing:.06em;margin-bottom:16px;}
+  .track{display:flex;align-items:center;flex-wrap:wrap;}
+  .stop{display:flex;flex-direction:column;align-items:center;min-width:60px;}
+  .dot{width:11px;height:11px;border-radius:50%;background:var(--accent);border:2px solid #fff;box-shadow:0 0 0 1.5px var(--accent);}
+  .dot.home{background:var(--ink-3);box-shadow:0 0 0 1.5px var(--ink-3);}
+  .dot.hot{background:var(--pink);box-shadow:0 0 0 1.5px var(--pink);}
+  .dot.free{background:#fff;box-shadow:0 0 0 1.5px #c9c0b1;}
+  .stop b{font-size:13.5px;margin-top:8px;font-weight:600;white-space:nowrap;}
+  .stop i{font-style:normal;font-size:11.5px;color:var(--ink-3);}
+  .seg{flex:1;min-width:62px;position:relative;height:1px;background:var(--line);margin:0 4px 26px;text-align:center;}
+  .seg span{position:absolute;top:-10px;left:0;right:0;font-size:11px;color:var(--ink-3);background:var(--card);padding:0 5px;display:inline-block;}
+
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);overflow:hidden;font-size:13.5px;}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{background:#faf8f4;font-weight:600;font-size:12.5px;color:var(--ink-2);letter-spacing:.03em;white-space:nowrap;}
+  tr:last-child td{border-bottom:none;}
+  td.best{background:#fbfdfc;border-left:2px solid var(--accent);}
+  .compare{margin-bottom:26px;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:20px;vertical-align:1px;}
+  .tag.ok{background:var(--accent-soft);color:var(--accent);}
+  .tag.hot{background:var(--pink-soft);color:var(--pink);}
+
+  .sec{display:flex;align-items:baseline;gap:10px;margin:36px 0 16px;flex-wrap:wrap;}
+  .sec h2{font-size:19px;font-weight:700;}
+  .sec small{font-size:12.5px;color:var(--ink-3);}
+
+  .day{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px;overflow:hidden;}
+  .day-head{display:flex;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line);background:#fdfcfa;}
+  .dnum{font-size:11px;letter-spacing:.1em;color:#fff;background:var(--accent);padding:3px 8px;border-radius:5px;font-weight:600;flex-shrink:0;}
+  .dnum.travel{background:var(--warm);}
+  .dnum.fesday{background:var(--pink);}
+  .dnum.rest{background:#9a8f7e;}
+  .day-head h3{font-size:16.5px;font-weight:600;flex:1;}
+  .day-head h3 em{font-style:normal;color:var(--ink-3);font-weight:400;font-size:13px;margin-left:8px;}
+  .wx{font-size:11.5px;padding:2px 9px;border-radius:20px;white-space:nowrap;flex-shrink:0;}
+  .wx.cold{background:var(--blue-soft);color:var(--blue);}
+  .wx.warm{background:#fdf0e4;color:#b06a20;}
+
+  .tl{padding:8px 20px 18px;}
+  .row{display:flex;gap:14px;padding:9px 0;}
+  .row + .row{border-top:1px dashed #f0ece5;}
+  .time{width:58px;flex-shrink:0;font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums;padding-top:2px;}
+  .body{flex:1;font-size:14px;color:var(--ink-2);}
+  .body b{color:var(--ink);font-weight:600;}
+  .body .meta{display:block;font-size:12.5px;color:var(--ink-3);margin-top:2px;}
+  .pill{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:4px;margin-left:6px;vertical-align:1.5px;font-weight:500;}
+  .pill.core{background:var(--accent-soft);color:var(--accent);}
+  .pill.opt{background:#f0ece5;color:var(--ink-3);}
+  .pill.cut{background:#f7e9e9;color:#b0483d;}
+  .pill.fes{background:var(--pink-soft);color:var(--pink);}
+  .pill.warn{background:#f7e9e9;color:#b0483d;}
+
+  .day-foot{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px;background:#faf8f4;border-top:1px solid var(--line);}
+  .nav{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--accent);text-decoration:none;
+    background:#fff;border:1px solid #dbe6e1;border-radius:20px;padding:4px 11px;transition:.15s;}
+  .nav:hover{background:var(--accent-soft);border-color:var(--accent);}
+  .nav::before{content:"◎";font-size:11px;}
+
+  .list{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:6px 20px 14px;}
+  .ck{display:flex;gap:11px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed #f0ece5;cursor:pointer;}
+  .ck:last-child{border-bottom:none;}
+  .ck input{appearance:none;width:17px;height:17px;border:1.5px solid #cfc7b9;border-radius:5px;
+    flex-shrink:0;margin-top:3px;cursor:pointer;position:relative;transition:.15s;}
+  .ck input:checked{background:var(--accent);border-color:var(--accent);}
+  .ck input:checked::after{content:"";position:absolute;left:4.5px;top:1px;width:5px;height:9px;
+    border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg);}
+  .ck span{font-size:14px;color:var(--ink-2);line-height:1.55;}
+  .ck span b{color:var(--ink);font-weight:600;}
+  .ck input:checked + span{color:var(--ink-3);text-decoration:line-through;}
+  .ck small{display:block;font-size:12.5px;color:var(--ink-3);text-decoration:none !important;}
+
+  .warnbox{background:#fdf9f3;border:1px solid #eadfcd;border-radius:var(--radius);
+    padding:18px 22px;margin-top:18px;font-size:13.5px;color:#6b5c46;}
+  .warnbox b{color:#8a5a2b;}
+  .warnbox li{margin:7px 0 7px 18px;}
+
+  .cdbox{background:linear-gradient(135deg,#fdf3f6,#f7f2ec);border:1px solid #e7d8de;border-radius:var(--radius);
+    padding:20px 24px;margin-bottom:18px;text-align:center;}
+  .cd-label{font-size:11.5px;letter-spacing:.14em;color:var(--ink-3);}
+  .cd-time{font-size:33px;font-weight:700;color:var(--pink);font-variant-numeric:tabular-nums;letter-spacing:.01em;margin:6px 0 3px;}
+  .cd-sub{font-size:12.5px;color:var(--ink-2);}
+  .cd-sub b{color:var(--pink);}
+
+  .freecard{background:var(--card);border:1px dashed #cfc7b9;border-radius:var(--radius);
+    padding:18px 22px;margin-bottom:14px;}
+  .freecard h3{font-size:15.5px;font-weight:600;margin-bottom:4px;}
+  .freecard .fc-sub{font-size:12.5px;color:var(--ink-3);margin-bottom:12px;}
+  .freecard ul{list-style:none;}
+  .freecard li{font-size:13.5px;color:var(--ink-2);padding:6px 0;border-top:1px dashed #f0ece5;display:flex;gap:10px;}
+  .freecard li:first-child{border-top:none;}
+  .freecard li b{color:var(--ink);width:96px;flex-shrink:0;font-weight:600;}
+
+  footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3);text-align:center;}
+
+  @media(max-width:620px){
+    h1{font-size:21px;}
+    .day-head{flex-wrap:wrap;gap:9px;padding:14px 16px;}
+    .day-head h3{flex-basis:100%;order:3;font-size:15.5px;}
+    .tl{padding:6px 16px 14px;}
+    .row{gap:10px;}
+    .time{width:48px;font-size:11.5px;}
+    .seg{min-width:38px;}
+    .stop b{font-size:12px;}
+    .stop i{font-size:10.5px;}
+    th,td{padding:10px 11px;font-size:12.5px;}
+    .fgrid{grid-template-columns:1fr;}
+    .fes,.verdict,.route{padding:18px 16px;}
+    .freecard li{flex-direction:column;gap:2px;}
+    .freecard li b{width:auto;}
+  }
+  /* v15: 吸顶导航、状态总览、折叠留档、待办分组 */
+  html{scroll-behavior:smooth}
+  [id]{scroll-margin-top:64px}
+  .topbar{position:sticky;top:0;z-index:50;display:flex;gap:6px;flex-wrap:wrap;
+    padding:9px 10px;margin:0 0 14px;background:rgba(246,244,239,.96);
+    border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(6px)}
+  .topbar a{font-size:12px;line-height:1.2;padding:6px 9px;border-radius:6px;
+    color:var(--ink-2);text-decoration:none;background:var(--card);border:1px solid var(--line)}
+  .topbar a:hover,.topbar a.hot{color:#fff;background:var(--warm);border-color:var(--warm)}
+  .status{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 22px}
+  .status .col{background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:12px 14px}
+  .status h4{margin:0 0 7px;font-size:13px;color:var(--ink)}
+  .status ul{margin:0;padding-left:16px}
+  .status li{font-size:12.5px;line-height:1.75;color:var(--ink-2)}
+  .status li b{color:var(--ink)}
+  .status a{color:var(--accent);text-decoration:underline}
+  .status .done h4{color:var(--accent)}
+  .status .next h4{color:var(--warm)}
+  .status .ask h4{color:var(--blue)}
+  .grp{margin:13px 0 3px;font-size:12px;font-weight:700;letter-spacing:.5px;
+    color:var(--ink-3);border-bottom:1px dashed var(--line);padding-bottom:5px}
+  .grp:first-child{margin-top:4px}
+  .fold{margin:0 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+  .fold summary{cursor:pointer;padding:10px 14px;font-size:13px;
+    color:var(--ink-2);font-weight:600;list-style:none}
+  .fold summary::-webkit-details-marker{display:none}
+  .fold summary::before{content:'\25B8  ';color:var(--accent)}
+  .fold[open] summary::before{content:'\25BE  '}
+  .fold .compare{margin:0}
+  @media(max-width:720px){.status{grid-template-columns:1fr}.topbar a{font-size:11px;padding:6px 7px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker"><!--pnid:Pas5rP4pz8l0RWcJ0CLcqi-->11.28 — 12.06 · 9天 · 请 11/30–12/4 五天 · 11/15 出票版</div>
+  <h1><!--pnid:tCiStN2oF1JYFMY57Ntcwg-->北京 → <span><!--pnid:aMgiJ10uG4adMFrjYWEihK-->杭州 ZLIVE</span><!--pnid:M16ajMuqad23b1o0fvicbF--> → 深圳 → 青岛 → 北京</h1>
+  <div class="sub"><!--pnid:pJvGbpi2D9fdnBhmSavBsu-->28 号只晚上看演出 · 白天不进 FES 展区 · 两段机票已订（11/28 GJ8888 / 11/29 ZH9882） · 深圳、青岛你自己安排</div>
+</header>
+
+<nav class="topbar">
+  <a class="hot" href="#now"><!--pnid:bbUvSM6dQMnYx9SE6bEn4i-->当前状态</a>
+  <a href="#decide"><!--pnid:uywFnUbFUkL8QGCLa2ApK8-->补票结案</a>
+  <a href="#f1"><!--pnid:PsnWndmhdR3mevPggJDvZD-->11/28 已订</a>
+  <a href="#f2"><!--pnid:JeR1C6BQS9ex3Dxruh9Hhu-->11/29 已订</a>
+  <a href="#f3"><!--pnid:WmXNtzV8Hz9wcjmkPQ3KCe-->12/2 已订</a>
+  <a href="#days"><!--pnid:MG2gfsE74fMIfN4dudH6xZ-->逐日</a>
+  <a href="#todo"><!--pnid:eaEJXx9V1brcHKJr5J4Nup-->待办</a>
+  <a href="#budget"><!--pnid:FUxAoST4dZ1XHsMGFaX993-->预算</a>
+  <a href="#pack"><!--pnid:DDFkP3kwNSTG0wVgUX3z5A-->打包</a>
+  <a href="#rules"><!--pnid:ikFEKaUdCzx3oMvNulpgPD-->规则</a>
+  <a href="#info"><!--pnid:SGGczkd891x3LrNgLXHzOS-->官方情报</a>
+</nav>
+
+<div class="status" id="now">
+  <div class="col done">
+    <h4><!--pnid:0KnKv0GNaFqOXaYTn5WQhq-->已锁定（5）· 已结案（1）</h4>
+    <ul>
+      <li><!--pnid:st35JFULDmCgmEhFqGHIB3-->11/28 <b><!--pnid:QpJmNVzqBYscpRGSVwN7M8-->ZLIVE 单票</b><!--pnid:2MPoeD66DSZ5DV5Io9fRIA-->（普通票 ¥598 · 11/15 确认）</li>
+      <li><!--pnid:Rjcenbz91naVVzv42GoIss-->11/28 <b><!--pnid:VGer2ccfXhvyLGMtMoOAII-->GJ8888</b><!--pnid:1dU8QUndkVsh8LgJvecsKX--> 首都 T3 10:25 → 萧山 12:35 · ¥710</li>
+      <li><!--pnid:buwXIGiF0hyJNKT3KPnWLJ-->11/29 <b><!--pnid:m5pcBj6zeCBbo0FTCQDkL5-->ZH9882</b><!--pnid:DHpKR9WHPXmeYENVhmAw4m--> 萧山 10:50 → 宝安 12:55 · 实付 ¥760</li>
+      <li><!--pnid:802Uv43hXwoTFPcLaCTSL5--><!--pnid:cz8745BookedP01--><!--pnid:QNPvEihvZDmfEymyJdGYOm-->12/2 <b><!--pnid:mp9Rxcu1l818bGtqsKGOhf-->CZ8745</b><!--pnid:WjnqC3PUjkTpP2DUfekzyY--> 宝安 13:55 → 胶东 16:55 · 票面 ¥650，实付 ¥840</li>
+      <li><!--pnid:G0z78Ui8jOwl09Nb5Ggmmx-->11/28 <b><!--pnid:C1LYkru7ld7QrGOgURYdNE-->曼居·萧山机场店</b><!--pnid:KxTWxBFAiCPWijh6lwJ1FI--> 1 晚 · ¥200 以内</li>
+      <li><!--pnid:bpmmSyY2DwUG1Hv71nz2Yq-->11/15 18:00 <b><!--pnid:Fg1t0NedhmYQX2hXRJ3V0z-->FES 单票第二轮没抢到</b><!--pnid:8omve8iNtwsENvnHpeijQb--> → <a href="#decide"><!--pnid:0tSctspc72F58wRQYvSui3-->已结案</a><!--pnid:dqm03y1yeqUYd7AL8PmC5Y-->，白天确定留白</li>
+    </ul>
+  </div>
+  <div class="col next">
+    <h4><!--pnid:XlhCyB0r5poiXlGWsXounL-->还没做（1）</h4>
+    <ul>
+      <li><!--pnid:JCbwFE7mwVlRyyh7XOta9P-->订 <b><!--pnid:bwdYwej5IMvFsf82wESova-->12/6 青岛北→北京南</b><!--pnid:yq77kInvXvtW5Mgd3ufTC7--> 高铁 ¥399 · <b><!--pnid:oySxpBP2Q5hCscLODrq0zP-->11/22（周日）09:45 开抢</b><!--pnid:lCUlSx6f3LIHYUtXDa2JAs-->（青岛北起售时间）；提前把乘车人加进 12306，没票立刻候补</li>
+    </ul>
+  </div>
+  <div class="col ask">
+    <h4><!--pnid:6kYPLwxy9HOvZSmdN05Zb7-->待确认（0）· 周边暂不买</h4>
+    <ul>
+      <li><!--pnid:sZp3bawpEygFxp3Kb4eRBe-->周边暂时不买，原「单票能否进 6 号馆领周边」不用再问客服；规则留档在官方情报区</li>
+    </ul>
+  </div>
+</div>
+<div class="verdict">
+  <h2><!--pnid:SuEgwkiPC62Sk6IllBPfHT-->票情变了：只有 28 号 ZLIVE 单票，白天展区进不去</h2>
+  <p><!--pnid:aRfpt5agtlWXwFfTWQJHac-->你手上现在是 <b><!--pnid:vu8LXKEZaxxS2XdG36VFGP-->11/28 ZLIVE 单票</b><!--pnid:OqpYP0OzoSP9rCvSO82cvH-->。白天 FES 展区（4/5/6 号馆）不在票权里，之前反复强调的「15:00 停止入场」对你已经不存在——<span class="hl-w"><!--pnid:YJB1Lw21S9NCWLSSpQMOpI-->唯一的硬线是 17:30 进场、19:00 开演</span><!--pnid:yqD38ySiu41ijCeHV7Vpp4-->。</p>
+  <p><!--pnid:IiDdTBDm3F5UDk7l8fqt6Z-->好消息是 28 号一下子松了：<span class="hl"><!--pnid:olktsbcoGhm67n2KZlc4wN-->白天整段留白</span><!--pnid:ptmFaXF5CbUKIUK0iFBA1A-->，不用赶飞机、不用抢周边、不用在馆里站八个钟头。去程机票已订（GJ8888 10:25–12:35），下面按落地后相对时间排，不受班次影响。</p>
+  <div class="note"><!--pnid:uw0dcv5gv1Gp04HMQTzZxn-->找东西请用上面的导航条：先看「当前状态」——FES 补票已结案，<b><!--pnid:5DWu47YHfpd79261zsnHA5-->现在只剩 12/6 高铁要订（11/22 周日 09:45 开抢）</b><!--pnid:5stkw04gye3fQSXdUs2rlV-->；11/29 已出票的比价卡、11/15 补票比价都已折叠留档，逐日 / 待办 / 预算 / 打包 / 规则各有入口。</div>
+</div>
+
+<div class="fes" id="info">
+  <div class="fes-head">
+    <h2><!--pnid:gzXzIg7EGQe6l87orNLa07-->绝区零 2026 FES · 布梦嘉年华 / Zenless LIVE</h2>
+    <span><!--pnid:o7Mov5fgxm7qm5Y8sg75hb-->官方情报页 11/14 更新版</span>
+  </div>
+  <p class="lead"><!--pnid:JvfZsPfxLN4W58DNxZDT6A-->11/27（五）— 11/29（日）· 杭州大会展中心（萧山）· 你去 11/28 周六晚上，持 ZLIVE 单票</p>
+  <div class="fgrid">
+    <div><b><!--pnid:cOAGAHfqL5nnZ5KdpnutCP-->ZLIVE 演出</b><!--pnid:HHX1seLirnfZ8DMGBGarEU-->17:30 进场 — 22:00 收场，舞台 19:00–21:30（5 号馆）。官方舞台情报：三天音乐嘉宾共 22 组——AI MORI、AYLIN、CHILICHILL 乐团、陈阳、DAVID BRIAND、DMYOUNG、E1AND、GIN WIGMORE、SEDU、HANSER、雷声、MISHON、MR.MO、PHILIP STRAND、任吉、RELAYE、三畿道、王宇航、YMIR、YU、于梓贝、周斌——为三天总阵容，具体谁哪天出场官方未排，以现场为准</div>
+    <div><b><!--pnid:BWh4uFM2FQP3IjUcuFyrsN-->场馆 / 座位（新）</b><!--pnid:kVQE0rqpM2zcaQU9CHGnM0-->ZLIVE 在 <b><!--pnid:i9k5X4Ya1g0oHiqKgnDmcO-->5 号馆</b><!--pnid:ASXwjDLr0WU1d6UHGfvgW0-->；非选座，<b style="color:#1f6f5c"><!--pnid:mKcYwJxe2E9JAzG1PYgUcn-->一对一座位、有序对号入座</b><!--pnid:I3yhWysZYfx7MimtV7AUDq-->——不用提前几小时抢站位</div>
+    <div><b><!--pnid:Owp2RySR2uml06Poe0PhTM-->FES 白天场</b><!--pnid:lDHJoZluNgkgDWqNCnpEpR-->07:30 开馆 — 16:30 闭馆，15:00 停止入场（<b style="color:#b0483d"><!--pnid:WpwzcRRuk3wbMDv0RsajbH-->你没票，进不去</b><!--pnid:WXzI1SzZarm1NmAwgrulmc-->）</div>
+    <div><b><!--pnid:u3k2u4Y3RtluatdqhCAL36-->入场次数</b><!--pnid:RUcTq2K3VofvwSlioEEuaV-->单场票，单日 1 次入场有效</div>
+    <div><b><!--pnid:o6bSdOMPTEXRZ4NxV3J5hI-->核验（新）</b><!--pnid:vtUDk92QgrM5O6xLyNrWGE-->身份证原件 + 人脸核验；<b style="color:#b0483d"><!--pnid:TadASYGbV1OmJl0xKvBFFm-->电子票截图无效</b><!--pnid:gAUwecSK8me6Wsq2i09Cwp-->，须在 B 站 App 订单中心打开</div>
+    <div><b><!--pnid:krRGg7HDwjt3RcOMgLJPQ0-->入场赠品</b><!--pnid:Ibsc72lixce4NHxfR0m5Zb-->纪念镭射票、Q 版贴纸、应援棒、购物袋、兑换卡（内场另加编号通行牌）</div>
+    <div><b><!--pnid:At4kOLgJgzMwpZgdAJ5H17-->入口</b><!--pnid:owGTVW0uWBnxLCezzNNIHl-->地铁 1 号线 港城大道站 B/C 口 → 东登录厅，步行 445 m</div>
+    <div><b><!--pnid:vx0TGdWqoWAQfZY4Gfbv0Z-->机场到馆</b><!--pnid:2vgXDDg1Ej92dy77aaslaT-->萧山机场 1 号线 3 站 13 分钟；打车 10 分钟 ¥20–30</div>
+  </div>
+  <div class="fnote">
+    <b><!--pnid:InVdmmwgfxZsnJQsSbys4A-->周边规则（你暂时不买，留档备查）：</b>
+    <ul>
+      <li><b><!--pnid:0pZ6y9VU025sPPkmLkivM1-->ZLIVE 限定周边只对 ZLIVE 单票 / 套票用户开放</b><!--pnid:DlH2dwWR8W9BX66kOfYeC2-->（你符合），但<b><!--pnid:dWCqO6DIs2QkRnqzx8sXGV-->只在哔哩哔哩会员购线上发售、不设线下贩售</b><!--pnid:5unAwXJkmqdJpbR42PAPYL-->，买完<b><!--pnid:jvE1ABY3clwJHjWeR9mRJq-->凭已购场次到 6 号馆领取</b><!--pnid:1JVoLYVi0R3TQFqqtAlNS5-->。下单时问客服一句：只有 ZLIVE 单票、没有 FES 票，能否进 6 号馆领。每款限购 4 件；色纸 28 / 应援巾 48 / 立牌 78 / 单人毛绒 99 / 徽章盲盒 20 / 斜挎包 148。</li>
+      <li><b><!--pnid:152mopgpnziUjiFduVrM80-->FES 现场周边 12/4 20:00 官方旗舰店线上通贩。</b><!--pnid:0abHsZN83YS8o3nLycbzEm-->12/4 你已在青岛，手机下单即可，不用现场排长队。</li>
+      <li><b><!--pnid:Z9qBiic3voRlQBpt7nTWXP-->开票窗口全部结束：</b><!--pnid:kpidjKJ70Qeh6kd28Ex6gv-->11/12 套票、11/13 18:00 ZLIVE 单票、11/13 20:00 FES 一轮、<b><!--pnid:xSokT2aMZDlStgYGC0JozS-->11/15 18:00 FES 单票第二轮</b><!--pnid:ONEsVPPBq6HUWAF1jDFqJJ-->均已开完；你 11/15 这轮没抢到，<b><!--pnid:hF8ZziuqbdbwOyEqFrrbFQ-->28 号白天展区确定不去了</b><!--pnid:C2ECma4UUCw8dJ3lImzRcg-->。官方没写后续还有回流放票，不必蹲守。</li>
+      <li><b><!--pnid:jTPcCONdGRKRCnwnbfJG3f-->限购（历史规则，窗口已关）：</b><!--pnid:4dwXC48bUVd7kb9Qb95NJw-->单账号限 3 张；只有「同一身份同一天已有当日套票」才不能再买该日 FES/ZLIVE 单票。你名下只占 1 个额度，但各轮已结束，不用再试下单页。</li>
+    </ul>
+    <b><!--pnid:gu7rRlSma1ErXjxCWujk89-->28 号白天展区日程（没票，当背景看）：</b><!--pnid:UpbaMmpTvrOfV0Q7i8hP0t-->上午游戏创作者见面会（正直、果蝇轰、自由魂儿儿儿）、中午罗斯凯利法时装秀、下午 COS 创作者见面会（丝言不吃包子、害羞7），都在 5 号馆；4 号馆主题街区 / 同人区，6 号馆只有官方周边贩售区。
+  </div>
+</div>
+
+<div class="sec" id="decide"><h2><!--pnid:j7cHWOcH288nX08tvZgoyl-->FES 单票第二轮：没抢到，已结案</h2><small><!--pnid:F7GIfip5hpb97kh3DGCC1Y-->11/15 18:00 已过 · 白天展区确认不去 · 行程不用改</small></div>
+
+<div class="cdbox">
+  <div class="cd-label"><!--pnid:aHPdUUQWkdwi5BVITSu344-->11/15 18:00 · 这轮结果</div>
+  <div class="cd-time" style="font-size:26px; color:#1f6f5c"><!--pnid:tYZd2XCqvWKpGpCF61L1do-->没抢到 · 已结案</div>
+  <div class="cd-sub"><!--pnid:U1TDeDkiGZDipaRywGCSLZ-->确认：28 号白天整段留白 · 唯一硬线仍是 <b><!--pnid:IC6wXu9Tu3gBi7G1J0ThUn-->17:30 进场</b><!--pnid:ilvlpku9ybeQarAT9z7Pbg--> · 行程零改动</div>
+</div>
+
+<details class="fold">
+  <summary><!--pnid:HcByB5ToU6p1plVpWIsxUI-->点开看当时的补票比价留档（已失效，仅作记录）</summary>
+<div class="compare">
+  <table>
+    <tr><th style="width:22%"><!--pnid:glououuAVVSmqG4eBwuuUy-->选择</th><th style="width:12%"><!--pnid:WlfDXOJwUW78JBtWcttzpv-->要花</th><th><!--pnid:sX200ZaAUEICjlHxpW6Eem-->结果</th></tr>
+    <tr><td class="best"><b><!--pnid:zb9WKtOLDoF3BZd0qJJgTl-->不补（默认）</b></td><td class="best"><!--pnid:94b0LWvefrd02yg0jvpVxb-->¥0</td><td class="best"><span class="tag ok"><!--pnid:UBk3mVSdfz6dN8hhaDlW7b-->符合你原本的诉求</span><!--pnid:9AlLoXZNWHMuhUKLpepSDr--> 28 号白天完全留白：落地放包、吃顿热的、歇到 16:30 再去东登录厅。晚上是唯一主场，体力最足</td></tr>
+    <tr><td><b><!--pnid:2o6iUAUV2nBZpqA9JGJedM-->补 28 号 FES 普通票 198</b></td><td><!--pnid:YHtdfJx4IprMZSBvkGgMu0-->¥198</td><td><!--pnid:OUqtZ3pIaSQcTSkycnll0A-->白天能进 4/5/6 号馆、买现场周边、看下午 COS 见面会。但你 12:35 才落地，15:00 停止入场，实际只有 2 小时；07:30 开馆的限量款早没了</td></tr>
+    <tr><td><b><!--pnid:F2y0DdzaWwd5hLn491oxs7-->补快速入场券 298</b></td><td><!--pnid:s41LBFgSCMh2YJNvnymFwt-->¥298</td><td><span class="tag hot"><!--pnid:XgtNihF9oKMfZQ5LsgAyzp-->不建议</span><!--pnid:lHSoOWBlhSybgOV36eKtWl--> 中午才到，「提前入场」完全用不上，多花 100 只买到一套额外赠品</td></tr>
+  </table>
+</div>
+</details>
+
+<div class="warnbox" style="margin-top:0">
+  <b><!--pnid:4ciCz8tqgPDD6LUFsFG5Kt-->结案说明：</b><!--pnid:bfWcATjE9P5BLWiA1gkd5q-->11/15 18:00 这轮没抢到。官方公告里列出的各轮开票已全部结束，白天 4/5/6 号馆确定不去了；后续是否有回流票官方没写，别蹲、别碰代抢黄牛（实名 + 人脸、票不可转赠）。<br>
+  <b><!--pnid:wffGQjSSxz9y4GjqnmKEnN-->行程零改动：</b><!--pnid:WzWlwrGdPpKfRXiDcIjab9-->你从一开始就说主要看晚上，页面原本的建议也是不补。28 号白天整段留白、17:30 进场这条唯一硬线都不变 → <a href="#f1"><!--pnid:r6cNsbZOChONWMUTzJqYx3-->看 11/28 动线</a><!--pnid:pj88yd6iNIwEcmZhd7uG9r-->、<a href="#days"><!--pnid:Bg1rwfnasoC0wgDdXueiBy-->看逐日</a><!--pnid:61MopIved3l9NMUoguZLpF-->。<br>
+  <b><!--pnid:3Jk3v3CVXKZtQwtzn0SK5p-->周边暂不买：</b><!--pnid:yVrz9uM8dsyejENaDqQUKy-->你决定暂时不买周边；ZLIVE 限定周边（会员购线上、凭场次到 6 号馆领）与 FES 现场周边（12/4 20:00 官方旗舰店线上通贩）规则保留在官方情报区，哪天想买再照着走，两样都不需要白天入场券。<br>
+  <b><!--pnid:CywzWQwyHunB5JI2KtZ5gd-->现在只剩一件事：</b><!--pnid:vfodPrJhDg0TJBjlk3r6p1-->订 12/6 青岛北→北京南高铁 ¥399，<b><!--pnid:gbCFct09XczVLFDoglLB0I-->11/22（周日）09:45 开售即抢</b><!--pnid:ACXiTCvvjk1TH0SRaqJpNt-->。12306 预售期 15 天含当天；青岛北站官方起售时间是 09:45，网上流传的「G 字头 14:00」是 2014 年前的老规则，别信。开售前一天在 12306 App → 出行向导 → 起售时间 再核一次。
+</div>
+
+<div class="sec" id="f1"><h2><!--pnid:H2QpPTMwjbz1tUaBS4iEc5-->11/28 去程已订 · 白天怎么用</h2><small><!--pnid:KiheoCpjWzr7FoWVd7c39c-->GJ8888 首都 T3 10:25 → 萧山 T3 12:35，已出票，实付 ¥710</small></div>
+<div class="compare">
+  <table>
+    <tr><th style="width:20%"><!--pnid:I80YJVTqqOv9Il8Lwj8AEK-->时间</th><th style="width:34%"><!--pnid:Zq6EYjO4YvikcjEHVZa9TM-->做什么</th><th><!--pnid:D9jgkIyrz88C2CthZgfZAN-->说明</th></tr>
+    <tr><td class="best"><!--pnid:usk7VLMARvLTCDQCBIamPb-->12:35 落地</td><td class="best"><b><!--pnid:9LOlXMj6Rvb25cf7Qpl12o-->取行李 → 打车 8 分钟去曼居（萧山机场店）</b></td><td class="best"><!--pnid:dQ4cjQNPYP9CVqJE8jSHT0-->酒店已订（¥200 以内）；别等班车，车程 ¥15–20。14:00 前就能办完入住</td></tr>
+    <tr><td><!--pnid:OwxUcrvG89vo7NjXbAfwzk-->13:00–16:00</td><td><b><!--pnid:dBVvFiIKdm6QpxT6QioV7O-->白天整段留白</b></td><td><!--pnid:hzjFIoRK7Mzjly7GCoMrcs-->吃顿正经的、回房歇一会儿、给手机和充电宝充电。17:30 进场到 22:00 之间没机会进食，这顿别省</td></tr>
+    <tr><td><!--pnid:Q3OXGoDzYSsEE237QrAvcc-->16:20</td><td><b><!--pnid:56OA8qB251529p588brK7v-->出发去东登录厅</b></td><td><!--pnid:PaZbuuSzn4ZT2Zn8FBX84Z-->1 号线 3 站 13 分钟，或打车 15 分钟 ¥30–40。座位对号入座，不用提前抢站位</td></tr>
+    <tr><td><!--pnid:bQIa1oGW7gxWYmtF44qxk8-->17:30</td><td><b><!--pnid:8zUHG7QjFzZxfQxLXUGEov-->ZLIVE 进场（唯一硬线）</b></td><td><!--pnid:fNLaPFaJOHJGOOB4SqtKtk-->身份证原件 + B 站 App 电子票（截图无效）+ 人脸核验</td></tr>
+  </table>
+</div>
+<div class="warnbox" style="margin-top:0">
+  <b><!--pnid:J0yfDWsnyJFLn3aoUnqSV0-->原来那张 11/28 班次比价表已作废</b><!--pnid:leA5mrA0y7SgK1HXmBuUKx-->：机票出票后不再比较；MU5147 / CZ8627 那两班「落地即过 15:00」的风险也跟你无关了——你只有晚上的票，不再受 15:00 停止入场约束。<br>
+  <b><!--pnid:riNzRlyF2Ic1ORMgHTO3nl-->税费口径不变：</b><!--pnid:YowUf25d3BSJCkaDWpoyBx-->票面 ¥520 + 机建 ¥50 + 燃油 ¥140 = 实付 ¥710（2026/11/5 起 800 km 以上每段燃油 ¥140）。
+</div>
+
+<div class="sec"><h2><!--pnid:pFTPx3thkBpU5r2sVUO5Ek-->你这张票能进什么、不能进什么</h2><small><!--pnid:4Lpvx9qlohO0Z6H59SLyFV-->11/14 核对 · 原套票比价表已作废</small></div>
+<div class="compare">
+  <table>
+    <tr><th style="width:28%"><!--pnid:QHlKz3sVutF8UE6ERLpi5k-->区域 / 权益</th><th style="width:14%"><!--pnid:yyGwL1YJLaYbVVAl7AsdcX-->能不能</th><th><!--pnid:TnWRoLcFuNkKFhYPgGhjLz-->说明</th></tr>
+    <tr><td class="best"><b><!--pnid:iEmX8AG3oEhGW8xjj3t43d-->5 号馆 ZLIVE 演出</b></td><td class="best"><span class="tag ok"><!--pnid:nzhYwuVtmxkXTnjLgO1qCq-->能</span></td><td class="best"><!--pnid:r4dNb4lmn0A0TaGA2cAvlU-->17:30 进场、19:00–21:30 演出、22:00 收场；凭票对号入座，入场领 5 件赠品</td></tr>
+    <tr><td><b><!--pnid:hcWe6RkzEhE6xgnzq4BmxS-->4 / 5 / 6 号馆 FES 白天展区</b></td><td style="color:#b0483d"><b><!--pnid:JBigfOWitVKdSb32FprrlD-->不能</b></td><td><!--pnid:XV0XsD7nEtssNvUlEabWXg-->单票权益不通用。见面会、同人区、主题街区、6 号馆现场贩售区都进不去</td></tr>
+    <tr><td><b><!--pnid:dZNtkPmJJ45fv0tPo9qTl3-->ZLIVE 限定周边（线上）</b></td><td><span class="tag ok"><!--pnid:ysuSUlFXiQDLKyejDePTPw-->能买</span></td><td><!--pnid:Oy14FQJNIq8L9Ld5MpGwWt-->只对 ZLIVE 单票 / 套票用户开放（你符合），会员购线上发售；凭场次到 6 号馆领取，购买细则待官方通知</td></tr>
+    <tr><td><b><!--pnid:qBIrPOa92oLzAHjnahLgC6-->FES 现场周边</b></td><td><!--pnid:uT0mkg9IbhghMDSA02iLPL-->12/4 线上买</td><td><!--pnid:s69nfym09JkCgCyxyTCVmK-->12/4 20:00 官方旗舰店线上通贩，不用现场挤</td></tr>
+    <tr><td><b><!--pnid:h4KrUxws0JQpJQoqtFJUyf-->已付票价</b></td><td><!--pnid:01ofUJVzQXG3o8fgyfDho9-->¥598</td><td><!--pnid:Ef9ihphytK7xv8QDn7tdYT-->普通票档 ¥598（11/15 确认）；原套票 596 已不适用</td></tr>
+  </table>
+</div>
+<div class="warnbox" style="margin-top:0">
+  <b><!--pnid:mvV3hhTZkQZs07KwVRqbYj-->一句话：</b><!--pnid:wvlgkgJtJpQKv9L6IAN9is-->白天不用再赶任何时间点，<b><!--pnid:S7a2GvuLRPZy6BcyaVaHV9-->16:30 到东登录厅就算早</b><!--pnid:0xWEQgCoc5ZXYjyYBeDsOw-->。原页面「进馆后一整天不出 / 15:00 硬线 / 集章动线 / 单日票 1 次入场的出馆疑虑」这些约束，因票种变化全部解除。<br>
+  <b><!--pnid:DmNPaWD2Ybi2RgZs4rlbmk-->仍有效的一条：</b><!--pnid:ubb68ju8WMt8bZOBPOKpU4-->门票实名、不可转赠、现场不售票；可在规定时限内自助退票，行程变了不慌。
+</div>
+
+<div class="route">
+  <div class="route-title"><!--pnid:HjcxChhEQtdiiQsdYG5iIh-->路线不变：28 号一晚在杭州，29 号飞深圳（虚线=你自己排）</div>
+  <div class="track">
+    <div class="stop"><div class="dot home"></div><b><!--pnid:jXIusUQzERyxgMjctZtvik-->北京</b><i><!--pnid:0HI4DXCE6EfpI3ECaeP93u-->11/28 已订</i></div>
+    <div class="seg"><span><!--pnid:EzrD6t37CxzJBAiSEDr0qc-->✈ 已订</span></div>
+    <div class="stop"><div class="dot hot"></div><b><!--pnid:IXEonm6SjXLx7dcL4F0LuD-->杭州</b><i><!--pnid:KCtZUMztbdugqfbn24EZDS-->ZLIVE·1晚</i></div>
+    <div class="seg"><span><!--pnid:KixVQPtQAevfyr9UAQsnNs-->✈ 已订</span></div>
+    <div class="stop"><div class="dot free"></div><b><!--pnid:BTvERFETovsIiYXDZSED79-->深圳</b><i><!--pnid:ebpktC0f4ghAktNw6I7MsB-->自排 3晚</i></div>
+    <div class="seg"><span><!--pnid:pu0Id3ewSCRo8elmFStlyl-->✈ 2h55</span></div>
+    <div class="stop"><div class="dot free"></div><b><!--pnid:J6038G1e4byRWkOCpTOo21-->青岛</b><i><!--pnid:BK2sA3ZRiiuY2hnm8NBja0-->自排 4晚</i></div>
+    <div class="seg"><span><!--pnid:wVAoxfEqoaOBhiDawk153R-->🚄 3h30</span></div>
+    <div class="stop"><div class="dot home"></div><b><!--pnid:a27CJ4yQG51ZgCfjPMoJ2J-->北京</b><i><!--pnid:67DghRFLPrdc0jIVFOsIKp-->12/6</i></div>
+  </div>
+</div>
+
+<div class="sec"><h2><!--pnid:B58c35fOEFxWZoRDPKU9yB-->杭州住一晚，条件只有一个</h2><small><!--pnid:1bkWGzivicFnwFL4C0Wksx-->11/14 复核：会场店 ¥545、汉庭 ¥684；机场片区曼居 ¥200 以内 —— 已订这家</small></div>
+<div class="compare">
+  <table>
+    <tr><th style="width:28%"><!--pnid:Mu5ep302D6TXaggixmg9Sa-->酒店</th><th style="width:14%"><!--pnid:1PfaCILwoFW3MqLjvNQrNQ-->距场馆</th><th style="width:20%"><!--pnid:CJjyjvfG3MztafXCccnsN9-->当前挂牌</th><th style="width:16%"><!--pnid:CkLWHVGMaa5YlQ61HjTipP-->11/28 预估</th><th><!--pnid:jKqpWzmyIyTebwxm0mMskl-->说明</th></tr>
+    <tr>
+      <td class="best"><b><!--pnid:jDbm3339LrCo8ZsjcxvnbS-->曼居</b><br><span style="font-size:12px; color:#8d857a"><!--pnid:E7NHXui5fN6hrxMDODB4MC-->萧山机场店 · 已订</span></td>
+      <td class="best"><!--pnid:WoTv95iGKUg7twcLD0WDBR-->机场片区</td>
+      <td class="best"><!--pnid:HXCnnZBx7v9pTjKqAGghPh-->¥200 以内<br><span style="font-size:12px; color:#8d857a"><!--pnid:XZvcpeQRF0KsjiulChDgtT-->11/9 实际成交价</span></td>
+      <td class="best"><b><!--pnid:TpG3hYhAAtw5AYOCQBXB3J-->已订</b></td>
+      <td class="best"><span class="tag ok"><!--pnid:jlCnIZFNqIgzbrpvKVc2op-->已订</span><!--pnid:hBRfJOSfPjRpWk7zSeRMVm--> 比 11/14 会场店 ¥545 便宜一大截，29 号早上到 T3 只要 10 分钟。代价是散场回机场片区：1 号线 3 站（13 分钟）或打车 15 分钟，22:00 散场先确认末班</td>
+    </tr>
+    <tr>
+      <td><b><!--pnid:rjnOtWZn6cFMT5IFLVjAPw-->曼居酒店</b><br><span style="font-size:12px; color:#8d857a"><!--pnid:5Hv3VFdfUyT2ydE5pKNB72-->杭州大会展中心店</span></td>
+      <td><!--pnid:iMuPs5i5AMsJURVp5ike48-->1 km</td>
+      <td><!--pnid:4kV3yl4NEXgP1OjxwZFA1N-->¥188–306<br><span style="font-size:12px; color:#8d857a"><!--pnid:r9On2SruCnGCdRtiNDae1S-->携程 188 / 去哪儿 237 / 同程 306</span></td>
+      <td style="color:#b0483d"><b><!--pnid:GqgHyxLqNUKn8MzVKxS9xL-->¥500 已出现</b></td>
+      <td><span class="tag hot"><!--pnid:UGnNlwyl7rAyLyzTccNlWt-->已到 500</span><!--pnid:xLHYcniGpgQxoZUHi8D6La--> 3 星、4.9 分、940+ 评。南丰路 880 号，唯一的优势是 22:00 散场走 12 分钟能躺下。9 号已挂到 ¥500，超过 ¥450 就不该为这 1 km 付钱</td>
+    </tr>
+    <tr>
+      <td><b><!--pnid:E0WVkIuhtwoZWXbj6ZlVML-->杭州大会展中心假日酒店</b></td>
+      <td><!--pnid:IqFNknxVciwTk9beYenSC5-->522 m</td>
+      <td><!--pnid:Wm1Eyeb1z7Z1ZStbUfXE7f-->¥442<br><span style="font-size:12px; color:#8d857a"><!--pnid:jv1lbHsXxVEuV8LbnuRgPa-->洲际旗下 4 星</span></td>
+      <td style="color:#b0483d"><b><!--pnid:r8DDUCX2K1roAZpfrjZ9Hf-->¥700–1000</b><br><span style="font-size:12px"><!--pnid:g51HQzj9mIYQTCLpm1KWam-->FES 期必涨，且最可能先满</span></td>
+      <td><!--pnid:cValZELP3uQNoYJ9uLhwob-->唯一真正「步行 8 分钟到馆」，评分 4.8。只住一晚，多花 400 换 500 米</td>
+    </tr>
+    <tr>
+      <td><b><!--pnid:yIYjhBxrRTGhwQVNcLbbmh-->汉庭</b><!--pnid:nmPjv33eVd8NEMGYZJsqOl-->（萧山机场大会展中心店）</td>
+      <td><!--pnid:AVbVkqZwbkl359wPGuAids-->2 km</td>
+      <td><!--pnid:O5hMmkMgpSoSp79gPAICbP-->¥402</td>
+      <td><!--pnid:3evvpy3hqozFfV6FpyPEUv-->已到 402，放弃</td>
+      <td><span class="tag hot"><!--pnid:3X0WB6J0cr9zsTt8v5Czs9-->已到 402</span><!--pnid:jzO4SdfETh56DacOHiISsd--> 华住旗下，评分 4.9、含免费接送机，本来最合适；11/9 晚上从 ¥199 直接跳到 ¥402，这个价不如住机场</td>
+    </tr>
+    <tr>
+      <td><b><!--pnid:yQCfCpe5k8uZ4vst6FUill-->全季</b><!--pnid:c9fTuBdndmtov97BnJt7DG-->（萧山机场大会展中心店）</td>
+      <td><!--pnid:URomQ3KPCTVCiVDSrX5DuO-->2 km</td>
+      <td><!--pnid:CLQBvWkB6tL360W5I1cQve-->¥288</td>
+      <td><!--pnid:Q1XtnCqRBPyoCfIJ3qZe0B-->≤¥450 可接受</td>
+      <td><!--pnid:NlRJ1YDozs5pUrdAVggItz-->房间比汉庭新，评分 4.9，同样含免费接送机。曼居涨到 500 之后，这是最像「加几十块住好一点」的那个</td>
+    </tr>
+    <tr>
+      <td><b><!--pnid:rTp82E7wW0e6HvZYTDLAQd-->开元名庭</b><!--pnid:JhwFH33Oj6Q7HT2TPAODdC-->（机场航站楼店）<br><span style="font-size:12px; color:#8d857a"><!--pnid:6nBnf3lwXWqTrKEG2dDUaK-->德胧旗下 4 星</span></td>
+      <td><!--pnid:dlQpoYrRmj4WKXsqSjaFQY-->机场片区</td>
+      <td><!--pnid:puNDiD7tZn5KzpPdHKry9t-->¥181<br><span style="font-size:12px; color:#8d857a"><!--pnid:Vh1LnXd9NZG0NtRnCMN6LC-->4.6 分、5000+ 条评</span></td>
+      <td><!--pnid:yLUWAn9jcL4n8f1cedEy33-->≤¥400</td>
+      <td><!--pnid:ulb0Y2vDkxWSBj7MUIemJY-->免费接送 8 分钟到候机楼，次日 10:50 的 ZH9882 已出票，正好用得上。代价是 22:00 散场打车 15–20 分钟（¥30–40）</td>
+    </tr>
+    <tr>
+      <td><b><!--pnid:jDS2KqJPMlWgb3QsKvPAT0-->萧山机场雷迪森</b><br><span style="font-size:12px; color:#8d857a"><!--pnid:bgUu4NMJwCPaJyMGms60Rf-->4 星 · 航景路 88 号</span></td>
+      <td><!--pnid:B9qkWcioRcXx7eZVcQmm7a-->机场片区</td>
+      <td><!--pnid:P5dLUyVitRnWhVqBsDkNP5-->¥292<br><span style="font-size:12px; color:#8d857a"><!--pnid:fcX6Zes7ZaVPQw8I6hJkka-->4.4 分、5936 条评</span></td>
+      <td><!--pnid:Xd26Yy1WZBOL7L2lwwzAhE-->≤¥480</td>
+      <td><!--pnid:5wDO7eGW9kObHLWeqXCLCd-->3 分钟送到候机楼，早餐 5 点开。同样的钱在场馆旁只够住曼居，这里能住四星</td>
+    </tr>
+    <tr>
+      <td><b><!--pnid:NZkEmD9JppfYmAOs18RxCJ-->澜鲤国际 / 福元 / 铂代</b><br><span style="font-size:12px; color:#8d857a"><!--pnid:rxQ8WrlcQo13nZn9GokRd4-->均是大会展中心商圈</span></td>
+      <td><!--pnid:1ssy43h41Wbtj8UDL4gnCj-->1.6–2 km</td>
+      <td><!--pnid:Yvc8g4MjFtcsO1phvIWrgf-->¥177–195</td>
+      <td><!--pnid:ei1JMyJxRmjs7D0ZwWobUF-->¥250–380</td>
+      <td><!--pnid:UERG1WdepKm9AfBcns7RYn-->这一片 4 星新店多、价格便宜，适合只看性价比。缺点是散场得打车</td>
+    </tr>
+    <tr>
+      <td><b><!--pnid:396EQ15IbakRIzc4b2iw2e-->机场凯悦嘉轩</b><!--pnid:iswMyUITuoVr4DeGspSWke-->（T4 到达层）</td>
+      <td><!--pnid:t8bmrr1UbaTPQ4soucG23w-->地铁 3 站</td>
+      <td><!--pnid:xwCuzcgP3wQSGDSGvGuoJn-->¥700+</td>
+      <td><!--pnid:S0gI9C77Y2eB8O3VxnTzH9-->¥800+</td>
+      <td><!--pnid:qeJaKXLN1nRcAtWQGEdwZi-->落地走两步就能躺。但散场后地铁班次稀，别赌末班车</td>
+    </tr>
+    <tr>
+      <td><b><!--pnid:oA3OJwORaJdxN9qRaWR9XZ-->驿客行青旅</b><!--pnid:Z1tau6FfoL602GqHLJbvzP-->（会展中心店）</td>
+      <td><!--pnid:I6PM6PQOWvftl7d4mnR5nK-->2 km</td>
+      <td><!--pnid:G65d3DnVBAhd8dOytRqR3q-->床位 ¥49 起</td>
+      <td><!--pnid:riISgvlGb7wxXY68OMXtFL-->床位 ¥80–150</td>
+      <td><!--pnid:KXi6CufGa7yWz5Du6s2cfz-->极限省钱。看完演唱会再挤六人间，第二天飞深圳会很难受</td>
+    </tr>
+  </table>
+</div>
+<div class="warnbox" style="margin-top:0">
+  <b><!--pnid:xbEyXaRwO6ZDxMKDLIkN0A-->这一项已结案：</b><!--pnid:68z5UPwwSfxTFgp80g1tHK-->28 号一晚已订曼居·萧山机场店，¥200 以内，不用再比价、不用再抢房。CP30 落地同一个馆时周边酒店官宣当天就被订空，绝区零 FES 三天人流同级——先锁房这一步做对了。<br>
+  <b><!--pnid:40IGoFxK4UPVMZXMhuGgLZ-->11/14 复核 11/28 当晚实价：</b><!--pnid:tcvQRxY0tH1NjsWX0oJy8E-->会场片区曼居 ¥545、汉庭 ¥684、全季向阳路 ¥693；机场片区全季机场大道 ¥418、汉庭机场店 ¥432、全季河庄 ¥439 —— 你已订的 ¥200 以内仍是这晚最划算的一档。<br>
+  <b><!--pnid:f6e2FkcMPkimKgTdxErMDL-->散场代价照旧：</b><!--pnid:nIxgucOqIwklO8a52K7YYk-->22:00 从 5 号馆回机场片区，1 号线 3 站 13 分钟或打车 15 分钟 ¥30–40；进场馆前先看一眼机场段末班。上面表格是 11/9 的平日挂牌与预估，仅留作对照。
+</div>
+
+
+<div class="sec" id="f2"><h2><!--pnid:Ff8cLzOeDZzk1GAa6mHiMc-->11/29 杭州 → 深圳 · 已出票</h2><small><!--pnid:tkqiqtgpEDuB9PMOFYLoI7-->ZH9882 10:50 → 12:55 · 实付 ¥760（含 ¥190 税费，倒推票面 ¥570）· 11/15 低位锁定，不用再比</small></div>
+<details class="fold"><summary><!--pnid:GTevbMu0TyBrgYwDBxfiRt-->点开看当时的比价留档（已出票，不用再比）</summary>
+<div class="compare">
+  <table>
+    <tr><th style="width:30%"><!--pnid:Y16wJ0XZgmD2IhqjdGYlq8-->班次</th><th style="width:20%"><!--pnid:j9mUimadAgpJZns5ZDN5EJ-->票面 → 实付</th><th><!--pnid:viUBpTL4WZagEIZnHOTWjG-->说明</th></tr>
+    <tr><td class="best"><b><!--pnid:DQWaOl1SUZZDxiTQIKNPTt-->ZH9882 深航 10:50 → 12:55</b><br><span style="font-size:12px; color:#8d857a"><!--pnid:eJAhu4rt5RpP2u075qxWpT-->已出票 · 你选的这班</span></td><td class="best"><b><!--pnid:r8hHWeNnYpWxuna5Liuyh0-->¥550–600 → 实付 ¥760</b></td><td class="best"><span class="tag ok"><!--pnid:6F7XbApUNZEgApI1IfnPXy-->已订</span><!--pnid:5YD21hT4VM3oDPeRnFN7bO--> 2.5–2.8 折，10 点以后全时段最低；空客 333 宽体机、有餐食、经济舱 31 英寸带 USB 和点播屏；12:55 落地，比 MF8387 早 40 分钟，深圳整个下午都在。11/15 出票时携程标剩 3 张</td></tr>
+    <tr><td><b><!--pnid:WKcrufuJrKhm4uWUUdLlXz-->MF8387 厦航 11:10 → 13:35</b></td><td><!--pnid:1GnudkkL480Cn70AbNJi2V-->¥700 → ¥890</td><td><!--pnid:FZ9FShu2GReUchQS9DTEcV-->当时的默认推荐（未选）。准点率 80%、取消率 3%，比 ZH9882 稳；但 11/14 之后从 ¥574 涨到 ¥700，且是 737 窄体、座位无电源，多花 ¥100–130 主要只买准点率</td></tr>
+    <tr><td><b><!--pnid:Skl8RMiCDHPJOSMBcYKl6U-->JD5113 首都 09:25 → 11:40</b></td><td><!--pnid:8K8ueyOR0sezOSlxyxQMf5-->¥560 → ¥750</td><td><!--pnid:iOEYdQGVfjB1r488zgemUj-->准点率 93% 全天最稳、也最便宜；但要 08:15 到机场，前一晚 22:00 才散场，不合适</td></tr>
+    <tr><td><b><!--pnid:0La3U2uzhzjsZapWoq3kPa-->ZH9884 深航 12:05 → 14:15</b></td><td><!--pnid:kqnKWIU6zStwErqv4JOxEB-->¥720–800 → ¥910–990</td><td><!--pnid:Hel95Dx9R7ZvXY2b8n2YVU-->当时「想再晚 1 小时」的备选，准点率 90%；但取消率 13%、机龄 15 年，还贵 ¥150–200</td></tr>
+    <tr><td><b><!--pnid:72hL395PyvQeyHTYgd0Pys-->HU7394 海航 10:15 → 12:40</b></td><td><!--pnid:bCO1kU14JAds8vSeVxUrSd-->¥600 → ¥790</td><td><!--pnid:B9gysruZXeHpGPC9d5WCzy-->当时和 ZH9882 同价、落地时间也差不多；但准点率 57%、取消率 16%，两项都更差，没理由选它</td></tr>
+  </table>
+</div>
+</details>
+<div class="warnbox" style="margin-top:0">
+  <b><!--pnid:JuCcP8eJyQLbEVvxcXE3ui-->已出票，这项结案：11/15 买了 ZH9882 10:50 → 12:55。</b><!--pnid:gDv4jddUdZn4wLTf3yEzTt-->票面约 ¥570（倒推，落在同程 2.5 折 / 携程 2.8 折的 ¥550–600 挂牌区间内）+ 机建 ¥50 + 燃油 ¥140 = <b><!--pnid:b6PQFQ9erhtUysa6jYX0Si-->实付 ¥760（订单确认）</b><!--pnid:6wk8wKUyA6j2HwmT7YwrXS-->。这是 10 点以后全时段最低的一档，比 MF8387 便宜 ¥130，买在低价窗口尾端。不用再刷价、不用再比。<br>
+  <b><!--pnid:obw0ZShofrv80nEzGb9gzN-->特价票退改很严，别再改这班。</b><!--pnid:DIvAd5ZPgZYVgJXk3gaha1-->行程已按 12:55 落地排好；2.5 折舱位通常不改不签、或手续费接近票面，除非航司自己调整，否则当作固定项。当天深圳你自己排，没有硬行程，晚到一小时也不影响。<br>
+  <b><!--pnid:M50VGD9YGyN24pLgLuU05V-->出票后只剩两件小事：</b><!--pnid:kt0wkrlJrpkpEIZVRf8JG0-->① 起飞前在深航 App / 航旅纵横看一眼航班动态——准点率两家口径打架（航班动态站 60% / 9%，同程 97% / 27%），是统计窗口不同，不是旧数据作废，别当确定数；② 想连座就提前值机选座。333 宽体、有餐食、经济舱带 USB 和点播屏，不用自备吃的。<br>
+  <b><!--pnid:onpnqHAKm3lEAW83ueZL5K-->当天动线（已按出票班次锁死）：</b><!--pnid:b6PWswj1tffEZgeuxQed4d-->09:00 起、09:40 到萧山 T3、10:50 起飞、12:55 落地宝安 T3、13:30 上地铁 11 号线进市区。<br><b><!--pnid:cPRwbwZl7sVmjXtsqu1HVc-->价格判断已兑现：</b><!--pnid:71ewmVBkYLhjMQaMeoIHjS-->11/15 正好 T-14，是国内航线低价窗口尾端，当时判断「再等大概率多花 ¥100–170 或只剩早晚班」，于是按 2.5 折锁了。这一段不用再管，精力留给还没出票的 12/6 高铁回京。
+</div>
+
+<div class="sec"><h2><!--pnid:WedF4psvFfR08qC93siIrl-->深圳西丽/留仙洞 · 11/29–12/2 · 3 晚实价</h2><small><!--pnid:gRWTc4NeSZJ43ErGlLp2OV-->11/23 查西丽/留仙洞片区（部分港币价按 0.92 折算）；11/29 入住 / 12/2 离店，以下单为准；青岛不看</small></div>
+<div class="compare">
+  <table>
+    <tr><th style="width:30%"><!--pnid:fHBSP6dtIyqh1e0dl2xHdR-->酒店 / 区域</th><th style="width:18%"><!--pnid:RnmjF9ppz1OexHsUWmTuzB-->起价 / 晚</th><th><!--pnid:LgtSqGP9uOWvH1LapwV2MU-->说明</th></tr>
+    <tr><td class="best"><b><!--pnid:hnaBsoIwg4Z1KfQ7GIsscH-->全季 · 西丽地铁站店</b><br><span style="font-size:12px; color:#8d857a"><!--pnid:DUXvI8sDBxJ5nBuCeJxGsc-->西丽，4.8 分</span></td><td class="best"><b><!--pnid:xAUwmXcqZ4qPJuWyGeqV5I-->¥360–400</b></td><td class="best"><span class="tag ok"><!--pnid:colYnblNkVsGEHk2UWAody-->西丽地铁口最稳</span><!--pnid:MQFNrF2UHIYcT4iqAu1gdP--> 3 晚约 ¥1100–1200；11 号线到前海湾换 5 号线到西丽，或打车约 ¥50–70</td></tr>
+    <tr><td><b><!--pnid:XgLW8qKhX6qXPisSAQB3CK-->亚朵 · 西丽地铁站店 / 智谷产业园店</b></td><td><!--pnid:Rxx18gc1GhNeSpqTBYvRO0-->¥491–517</td><td><!--pnid:rUjbDxpkRq5jjPjgrF36am-->两家 4.8–4.9 分；西丽站店、茶光智谷店，离留仙洞/石鼓一两站</td></tr>
+    <tr><td><b><!--pnid:cVSir83ZyexxYsYJZuJBmA-->汉庭 · 万科云城留仙洞店 / 桔子 · 西丽地铁站店</b></td><td><!--pnid:91dLk9idFe0oXtz9QWAhbk-->¥280 / ¥355</td><td><!--pnid:a9LC2DVahEu5gXZTQ5IWPi-->预算友好：汉庭在留仙洞地铁口，桔子 4.9 分、离西丽站近</td></tr>
+    <tr><td><b><!--pnid:W6p9yqlFoBspFQ1gWCZbxd-->亚朵见野 · 留仙洞地铁站店 / 万科云城亚朵</b></td><td><!--pnid:XZPcWGqphcwKdpihzIERsg-->¥650–780</td><td><!--pnid:p8W0ZhDZl2mOQzQPAUvA7G-->都是 4.9 分、离留仙洞/石鼓最近；连住 3 晚约 ¥1950–2340，想省可跳过</td></tr>
+    <tr><td><b><!--pnid:K0i22uhkGvT42oGdQ85LzX-->铂尔登智慧 · 万科云城西丽店 / 丽兹 · 万科云城</b></td><td><!--pnid:42lV2g7XQ8xemQVegUkHpE-->约 ¥245–330</td><td><!--pnid:xUef2vDPugBBiUe70ZOFug-->4.8–4.9 分，这一档最省；3 晚约 ¥740–990，缺点是离地铁稍远</td></tr>
+    <tr><td><b><!--pnid:boRs8CxLrcE3nTyEMszhAU-->南山 · 科技园 / 西丽智谷（更远一档）</b></td><td><!--pnid:RDtRRUbOYNs7VhAonl47pM-->¥500–780</td><td><!--pnid:Lr1nkhKWN93yByN6Gvo8XL-->科技园亚朵 S ¥640–746；不贴这两个地铁站，通勤远，只作对比</td></tr>
+    <tr><td><b><!--pnid:sZAA5hLO4bMehPSKd4wReg-->西丽 / 留仙洞经济型</b></td><td><!--pnid:p8A4GCzS9QO4ahoGUejGIm-->¥140–300</td><td><!--pnid:8Qm1ZQxfMuHw12q0Z19RsZ-->青峦影音·深职院西丽店约 ¥130–280；产业园小馆多、面食便宜，看评价挑</td></tr>
+    <tr><td><b><!--pnid:Sma77yWA9cBFpABfibpDmk-->湖城酒店 ¥130 / 卓生影音 ¥165</b></td><td><!--pnid:zkJPvoRaO1R7NaAcKi8DGf-->¥130–200</td><td><!--pnid:UJ8tfuw0UwqxemSo9i7BlV-->能住，但 3 晚连住 + 次日中午飞青岛要早起，别在这上面省太多</td></tr>
+  </table>
+</div>
+<div class="warnbox" style="margin-top:0">
+  <b><!--pnid:HWRsmywb9Rx67U9IthErdg-->预算修正：</b><!--pnid:kspUiwAB6snwNHICQrTcKt-->你改住西丽/留仙洞后，比原福田方案便宜一档：按 11/29–12/2 实价，<b><!--pnid:5ZVhw03xg9NTHe3YsDHMaV-->西丽/留仙洞亚朵 ¥490–650/晚，3 晚 ¥1470–1950</b><!--pnid:3ppHdwBs8QwwB3VwAl44eH-->；想压到 ¥740–1200 就选汉庭、全季、铂尔登或经济型。<br>
+  <b><!--pnid:NhbKpzxAgCtueIosmT8ez2-->换到西丽后：</b><!--pnid:c1FRis02sPjI5hzCQ3bJNF-->你定了住留仙洞/石鼓一带（西丽）：机场要换乘，11 号线到前海湾换 5 号线到留仙洞约 46 分钟，或打车 22 公里约 ¥50–70。12/2 中午 13:55 飞青岛，早上多留 40 分钟、别卡点。
+</div>
+
+<div class="sec" id="f3"><h2><!--pnid:ZmYWu5bnpxsR5vzyrfL9U6-->12/2 深圳 → 青岛 · 已出票</h2><small><!--pnid:L0gtZ3taPOnMfGcQMAj20X-->CZ8745 13:55 → 16:55 · 票面 ¥650 + ¥190 税费 = 实付 ¥840 · 11/17 锁定，不用再比</small></div>
+<details class="fold"><summary><!--pnid:7TQ1uv0LpysSCpwXpUD1sG--><!--pnid:cz8745FoldP01--><!--pnid:VlpEVLIPc9zLPXddu821fO-->点开看当时的比价留档（已出票，不用再比）</summary>
+<div class="compare">
+  <table>
+    <tr><th style="width:30%"><!--pnid:yp65F9AHA95ldOofVtEb8K-->班次</th><th style="width:20%"><!--pnid:rHq7FOksaVtcKIjkNzz1Xq-->票面 → 实付</th><th><!--pnid:onIUfZKE7wLVknNr47hwDh-->当时的判断</th></tr>
+    <tr><td class="best"><b><!--pnid:biJya5TSQbYi0sSCJogTKH-->CZ8745 南航 13:55 → 16:55</b><br><span style="font-size:12px; color:#8d857a"><!--pnid:p2ZEgxiG1qznzvLXh6JXHj-->已出票 · 你选的这班</span></td><td class="best"><b><!--pnid:0CJ0dfCOQ0QVV7Taip0iqt-->¥650 → 实付 ¥840</b></td><td class="best"><span class="tag ok"><!--pnid:nWDldieGcuiMB1nM3XVMry-->已订</span><!--pnid:OGsLm4zQDenehyJnnhu1hB--> 11/17 票面 ¥650，比原默认 SC4682 当天暴涨到 ¥1350–1450 时便宜一半；A320、机龄 7.9 年、只有茶点没正餐，登机前吃饱。16:55 落地，晚 25 分钟</td></tr>
+    <tr><td><b><!--pnid:Bxx1iV4jb040Q5wg9iKNbv-->SC4682 山航 13:35 → 16:30</b></td><td><!--pnid:0ii0FxWksfCcZA6rpfDyq3-->¥677–700 → ¥867–890</td><td><!--pnid:Rk4cN6xo9Z62KHDdgiqLl3-->当时的默认推荐。11/15 还是中午段最低，11/17 一天内涨到 ¥1350–1450，低价舱明显在收，没买成反而对了</td></tr>
+    <tr><td><b><!--pnid:xaqGHH0XR1tDkxOnJIBYQO-->CZ8735 南航 10:00 → 12:55</b></td><td><!--pnid:m9Jk7jPtA4h9zG4GhtYvvS-->¥730 → ¥920</td><td><!--pnid:7m14iBEWhAkjEg9DHe2Yfx-->想保住青岛第一个下午的选项；有正餐但要 08:00 到机场，为顿饭换班不值</td></tr>
+    <tr><td><b><!--pnid:XWsdrKq5KbyqaNXvylk9J3-->ZH9917 深航 13:45 → 16:45</b></td><td><!--pnid:ma6fVf6RTsi9DcvjldbTiU-->¥700 → ¥890</td><td><!--pnid:ck4JZeDfEjD3P4cGWN7WmO-->和已订班同时段，但机龄 3.3 年、廊桥率 80%，没有理由选</td></tr>
+    <tr><td><b><!--pnid:B8LF8nh3H5XAefp8x8HRKY-->ZH9919 深航 14:55 → 18:10</b></td><td><!--pnid:Bg2YPPzcBC2Zh4GSDQBKAF-->¥700 → ¥890</td><td><!--pnid:xdOmjQEsjlLjPYOTDmsS5I-->落地已天黑、进市区约 19:00，取消率 3%、机龄 11.3 年</td></tr>
+    <tr><td><b><!--pnid:MwMOiWdQv8QA8mkU8Tb480-->ZH9915 深航 08:35 → 11:35</b></td><td><!--pnid:Ee6IB2LeuxVk4DlFqWGkWv-->¥570–600 → ¥760–790</td><td><!--pnid:TL4p0k3GPx9ZZ9RQvxJb37-->最便宜但要 06:30 起床，留作对照</td></tr>
+  </table>
+</div>
+</details>
+<div class="warnbox" style="margin-top:0">
+  <b><!--pnid:mlrUpfE6xHgD8fQNXKy3OZ-->已出票，这项结案：11/17 买了 CZ8745 13:55 → 16:55。</b><!--pnid:Ofj7QPWhjAEG36Z5ABFs0s-->票面 ¥650 + 机建 ¥50 + 燃油 ¥140 = <b><!--pnid:qmt6GcGGaCSKjhgv8VC4aa-->实付 ¥840</b><!--pnid:8ErLUCDinPXlZCn3BBsJNs-->。原来默认的 SC4682 当天从 ¥650 暴涨到 ¥1350–1450，CZ8745 反成中午段最便宜的直飞。第三方平台那个 ¥605 是联订返现算出来的虚价、不是真实票价，没拿它做参考。<br>
+  <b><!--pnid:qHlnJJBavfORtXr1B6yEsi-->代价说清：</b><!--pnid:PPWW7bnFWYpLY4gPbA0Jfe-->16:55 落地比 SC4682 晚 25 分钟，赶不上 16:50 日落；A320 机龄 7.9 年偏老，只有茶点没有正餐，登机前在深圳吃饱。准点率两家口径打架（飞常准 89% / 同程 100%），别当确定数。<br>
+  <b><!--pnid:hbazGvkZTzy9Lt9mliiZSi-->出票后只剩两件小事：</b><!--pnid:j0UtFwDosVYKPaL1E3ZGbB-->① 当天在南航 App / 航旅纵横看一眼航班动态；② 认准实际承运 CZ8745，别买代码共享号。行程按 16:55 落地排，胶东到市区地铁 8 号线约 1 小时，12/2 晚上别排硬行程。<br>
+  <b><!--pnid:2pWK7ZokogBHicdIx2qrLF-->别踩的坑：</b><!--pnid:utfjTRmB67YewDq0uSHjQk-->DZ6269 14:05 经停宜昌、MU5244 17:40 经停宁波 22:30 落地，都别碰；上海转机两段税费 +¥320 不省钱。<br>
+  <b><!--pnid:4cgFVJxqaDfRWYRHAETVyK-->现在只剩一件事：</b><!--pnid:QklpaDhauHuIqDZPRPW9wt-->订 12/6 青岛北→北京南高铁 ¥399，<b><!--pnid:aKZ6QG5QoJapijQRf2NbU9-->11/22（周日）09:45 开抢</b><!--pnid:zY7RZd7XmxROZcyZqegpIS-->（青岛北起售时间，不是老规则的 G 字头 14:00）。
+</div>
+
+<div class="sec" id="days"><h2><!--pnid:YwU1OlD0yQHgrlHo7vtt4i-->逐日安排</h2><small><!--pnid:fGtwOaiSiKfjglr3y38NMy-->勾选状态存在浏览器里 · 28 号按新票情重排</small></div>
+
+<!--pnid:okXcgA4JrCV1d2n6UBJfOu--><!-- D1 -->
+<div class="day">
+  <div class="day-head">
+    <span class="dnum fesday"><!--pnid:EF1N8cJouyv3BHLAdj6By3-->D1</span>
+    <h3><!--pnid:KdTUDdFw0BDCbeZqL8A9d4-->11/28 周六 · 北京 → 杭州 · 只晚上看 ZLIVE<em><!--pnid:2H3e7jdZMuFOFFoMcNif1m-->白天整段留白</em></h3>
+    <span class="wx cold"><!--pnid:c2TLDTlTAoYBsu24fzSS6a-->7~16℃ 阴</span>
+  </div>
+  <div style="margin:4px 0 16px; padding:12px 14px; border-radius:10px; background:#f7e9e9; color:#8a3d33; font-size:13px; line-height:1.7">
+    <b><!--pnid:we5zmKy94UsbnR2ISluVld-->票况变了：白天不用赶了。</b><!--pnid:E48cpoYwZkRHovPXqWkF6j-->你只有 ZLIVE 单票，FES 展区进不去，15:00 停止入场这条硬线作废。12:35 落地、去机场店放包，下午整段是空的——唯一要卡的是 <b><!--pnid:IdYEppE5j9VqImEQPWTp4O-->17:30 进场</b><!--pnid:8fH2QhqXS4UDb7HZ5sd02v-->。<br>
+    <b><!--pnid:jESbcEEjR9OyCz8jj7Ww1M-->两件事值得做：</b><!--pnid:eZS295P1XbbDP5G1oOkwoh-->吃一顿正经的（进场后到 22:00 没机会进食）、回房把手机和充电宝充饱。座位对号入座，不用提前几小时排队占座。<br>
+    <b><!--pnid:BBOLA6PPtOVXWYckSZCed5-->红线：</b><!--pnid:Lqa8SLV21B5sfxQlMo12yL-->16:30 前到东登录厅；身份证原件 + B 站 App 电子票（截图无效）+ 人脸核验，缺一样进不去。
+  </div>
+  <div class="tl">
+    <div class="row"><div class="time"><!--pnid:svEGZx8NkVsTnRpGmTGy0C-->08:10</div><div class="body"><!--pnid:QWwXFeIiasrqmUn3XJtsx7-->出门去首都机场 T3<span class="meta"><!--pnid:ylUTB7SoDoR9PvOWL9xmlR-->机场快轨 25 分钟；行李前一晚收好，别当天现装</span></div></div>
+    <div class="row"><div class="time"><!--pnid:uTvlmkUf1HReCsPgxBV83Q-->10:25</div><div class="body"><b><!--pnid:dZm3QErrGux0DY2gxorft3-->GJ8888 长龙 · 首都 T3 ✈ 杭州萧山 T3</b><!--pnid:mtrevCEVCNNz4eEHJBLb8n--> 12:35 落地<span class="pill opt"><!--pnid:NHh2jE7NuqS6trW7JgKpQz-->已订 ¥710</span><span class="meta"><!--pnid:mlqE3gCWOH0InPWHaQ3LUT-->2 小时 10 分，含餐食，准点率 97%。票面 520 + 机建 50 + 燃油 140；已出票</span></div></div>
+    <div class="row"><div class="time"><!--pnid:fgEryAaITdRoul9lzfV1fD-->12:50</div><div class="body"><b><!--pnid:FL1iTS4CiD8SdV0ry22oxM-->出闸，打车 8 分钟去曼居（萧山机场店）</b><span class="pill warn"><!--pnid:zcTKVZl3SMUVXMbaDyMpyp-->别等班车</span><span class="meta"><!--pnid:F4Atk6den7TSEV6lZjMBBa-->车程 ¥15–20；酒店已订 ¥200 以内。14:00 前办完入住，跟前台说一句「今晚 22:40 左右回来」</span></div></div>
+    <div class="row"><div class="time"><!--pnid:GiiVWAYvlYek4yCqDWJFdI-->13:15</div><div class="body"><b><!--pnid:g9Z6qBZgtjKoWjLSHI79du-->吃一顿正经的</b><span class="pill core"><!--pnid:7b37Xg37ZEIc9CH6SvaoLw-->白天主场</span><span class="meta"><!--pnid:8viHiSi3Hxa8PThoQzIHX3-->17:30 进场到 22:00 中间没有进食机会，这顿别省；馆内不设对 ZLIVE 观众的餐饮</span></div></div>
+    <div class="row"><div class="time"><!--pnid:km3HeFhXKYPIlC9RcgfyAG-->14:00</div><div class="body"><!--pnid:crHDe0kiC7eQMWOvjkClMR-->回房歇一会儿 / 充电 / 换鞋<span class="meta"><!--pnid:ZxWPWVvtqrd1l7Q2jUGAjW-->晚上四个半小时基本站着或跟着唱，趁白天把电充饱、把腿养好</span></div></div>
+    <div class="row"><div class="time"><!--pnid:qICLZmDlYylbNAi0tBLICm-->16:20</div><div class="body"><b><!--pnid:IgqFRInvs6An99bDSKsOLe-->出发去东登录厅（5 号馆）</b><span class="meta"><!--pnid:LT6QoTG59UV7JFT2hN7jqE-->1 号线 3 站 13 分钟，或打车 15 分钟 ¥30–40。进场馆前先看一眼机场段末班时间</span></div></div>
+    <div class="row"><div class="time"><!--pnid:fE0UWp6HBckFB7p3tBXgiM-->17:30</div><div class="body"><b><!--pnid:46dOPZJJB0j3ebYYuDEOcp-->ZLIVE 进场</b><span class="pill fes"><!--pnid:zAukj6U8pPFPylI7XcruqQ-->单票</span><span class="meta"><!--pnid:rIbgVv3jxvfTfX9KTcpRPA-->B 站 App 订单中心打开电子票（截图无效）+ 身份证原件 + 人脸核验；领镭射票、贴纸、应援棒、购物袋、兑换卡，凭票对号入座</span></div></div>
+    <div class="row"><div class="time"><!--pnid:Luk9MEYiKTDuprAbVN4Gb0-->19:00</div><div class="body"><b><!--pnid:aWxUwnhlUuaqHFuFPucyr0-->ZLIVE 演出 19:00–21:30</b><span class="pill fes"><!--pnid:8Emetnt3N7ubPKMUTRXyxX-->22:00 收场</span><span class="meta"><!--pnid:P6fKMNgeioqVLiHS2J8T5q-->今天唯一的主场。22 组嘉宾是三天总阵容，具体谁哪天出场以现场为准</span></div></div>
+    <div class="row"><div class="time"><!--pnid:3MWWdVFnMflanuyouXW6Ub-->22:00</div><div class="body"><b><!--pnid:2qzLu1VnYzOclLW8q5Ovhu-->散场，回机场片区（3 站）</b><span class="meta"><!--pnid:ORnCPy1BVdoBuqWpMVvulx-->走到港城大道 8–10 分钟，1 号线 3 站 13 分钟；赶不上末班就打车 15 分钟 ¥30–40，别在馆外几百人的队伍里排</span></div></div>
+    <div class="row"><div class="time"><!--pnid:K2HyPVPhhcY722G69q34bY-->22:20</div><div class="body"><!--pnid:TQw8ydD9ChNINdMEwo2OdL-->回房<span class="meta"><!--pnid:C2cM2cN8uRzXjH8y4GlhC7-->下午已办过入住，直接上楼；镭射票、色纸先夹进硬壳层，明天还要飞两段</span></div></div>
+  </div>
+  <div class="day-foot">
+    <a class="nav" data-city="北京" data-kw="北京首都国际机场3号航站楼"><!--pnid:1X4GdE6COPmQdHBsQ9WLeq-->首都机场 T3</a>
+    <a class="nav" data-city="杭州" data-kw="杭州萧山国际机场"><!--pnid:oyAYP7jjpLtSaAgnbXGHNi-->萧山机场</a>
+    <a class="nav" data-city="杭州" data-kw="港城大道地铁站"><!--pnid:iufQq0LDMKmX2lEpYYeyTC-->港城大道站</a>
+    <a class="nav" data-city="杭州" data-kw="杭州大会展中心"><!--pnid:fpTR3NK1TlyT3lWHYYocNl-->大会展中心</a>
+  </div>
+</div>
+
+<!--pnid:JypaX78uCJd5KwhZBLzTC0--><!-- D2 -->
+<div class="day">
+  <div class="day-head">
+    <span class="dnum travel"><!--pnid:fApsbTkG87Qr1xLRFaOiK8-->D2</span>
+    <h3><!--pnid:PJWpThDc5I8Tpri35cGoh7-->11/29 周日 · 杭州 → 深圳<em><!--pnid:Wu1mxsLeEWUBBdc8t1hMwT-->ZH9882 已出票 · 昨晚 22:00 才收场</em></h3>
+    <span class="wx cold"><!--pnid:pAoXqv9o0vlp8ZoDaM7f1u-->7~15℃ 多云</span>
+  </div>
+  <div class="tl">
+    <div class="row"><div class="time"><!--pnid:NI0D9PfTJROCPMsPFSDFvA-->09:00</div><div class="body"><!--pnid:I0s3wGEG6IZza7wmGom6CE-->起，退房，早饭吃扎实<span class="meta"><!--pnid:KgwEEpANWhxOBARELRvFEk-->昨晚 22:00 才收场，别定 7 点的闹钟。住机场片区可约免费送机</span></div></div>
+    <div class="row"><div class="time"><!--pnid:RXbitCJcdPnbraIreSxgOo-->09:40</div><div class="body"><!--pnid:KSTn0A4QMklK71q5aDdTJF-->到萧山机场 T3<span class="meta"><!--pnid:E8XzwJxUwM13zrovjM2Jv0-->酒店班车 / 打车 10 分钟，¥20–30</span></div></div>
+    <div class="row"><div class="time"><!--pnid:gq2lHAUhsIaLyRkQVzoTOr-->10:50</div><div class="body"><b><!--pnid:k8krl5iHBTK9zAFCB9bidP-->ZH9882 深航 · 萧山 T3 ✈ 深圳宝安 T3</b><!--pnid:bFI5CdJytc5V9NkbucBuPj--> 12:55 落地<span class="pill core"><!--pnid:ICMmyck9ElvZj47mkz8JuA-->已出票</span><span class="meta"><!--pnid:rmSzpGwH50EfGCmEWMgZCX-->2h05，空客 333 宽体机、有餐食；特价票退改严，别再动这班。准点率两家口径 60% / 97%，当天早上用航旅纵横看一眼动态即可。09:40 到 T3 就够，深圳当天你自排，晚到一小时也不影响</span></div></div>
+    <div class="row"><div class="time"><!--pnid:nENiH6Hxzpf0FSHpsIrcU0-->13:30</div><div class="body"><!--pnid:5WbWsD6HLtxwEj0LcKPNX1-->11 号线转 5 号线去西丽/留仙洞（深圳段你自排）<span class="meta"><!--pnid:GgyH6OLjH4Kc5m6x1ez07b-->前海湾换 5 号线，到留仙洞约 46 分钟；打车约 ¥50–70</span></div></div>
+  </div>
+  <div class="day-foot">
+    <a class="nav" data-city="杭州" data-kw="杭州萧山国际机场"><!--pnid:30TOLeP0DzYXcOHFbN5tvC-->萧山机场</a>
+    <a class="nav" data-city="深圳" data-kw="深圳宝安国际机场"><!--pnid:18Kh0w82kR3seYGsqiopiA-->宝安机场</a>
+    <a class="nav" data-city="深圳" data-kw="深圳地铁留仙洞站"><!--pnid:DCwhrWm6PO27DCOjlGl7te-->留仙洞</a>
+  </div>
+</div>
+
+<div class="sec"><h2><!--pnid:xlJUACG8NlQUGzm1RUr6JV-->深圳 · 青岛（你自己排，我只给锚点）</h2><small><!--pnid:keWIPUeSZSKQtpD221BZqS-->11/29 已出票，还剩 12/2 深圳→青岛、12/6 高铁回京两段要订</small></div>
+
+<div class="freecard">
+  <h3><!--pnid:CiUKqSbaomzuZPr4L7Y684-->深圳 11/29 中午落地 — 12/2 中午 · 3 晚</h3>
+  <div class="fc-sub"><!--pnid:LH8iCaGNgSPs26RsItEmCu-->11/29 12:55 落地宝安 · 12/2 13:55 起飞、16:55 落地胶东</div>
+  <ul>
+    <li><b><!--pnid:QSwUvgLIAAJlRkKFJBII4V-->已定框架</b><!--pnid:a3KCMJStCYWOGfa99zBaWc-->3 晚住宿 + 内容你自定</li>
+    <li><b><!--pnid:LCjPbCAykskbTXEnvekari-->体力提醒</b><!--pnid:CQXz6nBZQTQJq6BWtvdTXz-->28 号晚上 22:00 才散场，29 号下午别排硬行程，室内为主</li>
+    <li><b><!--pnid:6qjEXhkYgRmoT68RS8YrR0-->气温</b><!--pnid:mX30C4kCshZLnWkAtpo1Im-->17–24℃，从 7℃ 到 24℃，外套要好脱好穿</li>
+    <li><b><!--pnid:Om832D4SPMkYHOKfD8oyH9-->待办</b><!--pnid:QxEgI9wJb9k5bLOYRLKeeK-->住留仙洞/石鼓：11 号线到前海湾换 5 号线，或打车 ¥50–70；12/2 返程预留 1.5 小时</li>
+  </ul>
+</div>
+
+<div class="freecard">
+  <h3><!--pnid:mCRf0QFQZ8LWPXM63f3ycb-->青岛 12/2 傍晚 — 12/6 上午 · 3 个整天</h3>
+  <div class="fc-sub"><!--pnid:BJVIaOSGSvv9JQdwqlGeay-->12/2 16:55 落地胶东 · 12/6 13:30 从青岛北坐高铁回京</div>
+  <ul>
+    <li><b><!--pnid:7Hcv5isqMTzjWI7KLzK8xW-->已定框架</b><!--pnid:oPTJ2byVJN6X5rrb3gyd7I-->4 晚住宿 + 内容你自定</li>
+    <li><b><!--pnid:sQptNCzOurRygJidpkmubv-->温差</b><!--pnid:SJZB5GUBZ4LK2P3gjiC3zy-->深圳 24℃ → 青岛 0–7℃，<b><!--pnid:ASNnTrcC4T7yV0CRrlMk6g-->羽绒服随身别托运</b><!--pnid:kvEjGCJKAsdtMSnF4pl2UG-->，下飞机前穿上</li>
+    <li><b><!--pnid:ffwH4vP2qWD2qha9fbcZKO-->海风</b><!--pnid:BABKDOF2dVTvjwSXHQIOXJ-->12 月初青岛常有寒潮，帽子围巾手套带齐</li>
+    <li><b><!--pnid:ebnnvhQBGarLWwCZWBex6l-->12/6 回程</b><!--pnid:hamHdlYUH3G9nm54yPES1T-->青岛北站 13:30 前后 G 字头，约 3.5 小时到北京南，¥399；<b><!--pnid:4KQApjBPuNRpLeZYJQoL2n-->11/22（周日）09:45 开售</b><!--pnid:lgjKTbdmqRaJeofkr8GWl4-->，开售即抢</li>
+    <li><b><!--pnid:oP4nUePbiLIdmD1qKVCoX4-->落地那天</b><!--pnid:6jiGU6RNOI6z4YLOjpeCN1-->16:55 落地，天已擦黑（12 月初青岛约 16:50 日落）；胶东到市区地铁 8 号线约 1 小时，当晚只安排安顿 + 吃顿热的</li>
+  </ul>
+</div>
+
+<div class="sec" id="todo"><h2><!--pnid:MZUXpqwXSdxaR5mb8UOKL8-->待办清单</h2><small><!--pnid:mu3lyQGRR76sQ6lXMJST4t-->按状态分好组了，从上往下做；勾选状态存在浏览器里</small></div>
+<div class="list">
+<div class="grp"><!--pnid:K8WHySbTz4ikaUJ3eYk87e-->已完成（5）</div>
+  <label class="ck"><input checked type="checkbox"><span><b><!--pnid:RNAWYArlzANcKDcBT6H7hz-->11/28 ZLIVE 单票（已到手）✓</b><small><!--pnid:wOEOoGB3xR3GOFU9hx3aR9-->普通票档 ¥598（11/15 确认）；赠品按档位发</small></span></label>
+  <label class="ck"><input checked type="checkbox"><span><b><!--pnid:Ki6tRqf6jdWuBDLurcv3BM-->11/28 GJ8888 首都 T3 → 萧山 T3（已订）✓</b><!--pnid:2dQgzmN2Ts0HC5UhJPPSnD--> 10:25–12:35<small><!--pnid:GTv4ohNU29mU2fUvTZKH79-->实付 ¥710（票面 520 + 机建 50 + 燃油 140）；已出票，不用再比大兴那班</small></span></label>
+  <label class="ck"><input checked type="checkbox"><span><b><!--pnid:Cwk8XFoi3ArsnL0bykvWnZ-->11/28 杭州 1 晚（已订）✓</b><small><!--pnid:cdpWQJSZNTIWsjmVZxZHwR-->曼居·萧山机场店 ¥200 以内；11/14 复核会场店已涨到 ¥545</small></span></label>
+  <label class="ck"><input checked type="checkbox"><span><b><!--pnid:AOlZiwc2T3G5wXUEHetcNW-->11/29 ZH9882 萧山 → 宝安（已出票）✓</b><!--pnid:AHHXyCDNbWrliuhpjvCCSz--> 10:50–12:55<small><!--pnid:3S4Xd3Re4oGx6pGWcsN6tf-->实付 ¥760（含 ¥190 税费，倒推票面 ¥570）｜11/15 在 2.5–2.8 折低位锁的，特价票退改严，不再比价、不改签</small></span></label>
+  <label class="ck"><input checked type="checkbox"><span><b><!--pnid:pXYNotIwCzpv8SFgD3C475--><!--pnid:cz8745TodoP01--><!--pnid:DBHUPWX75GS2WHChR4rDAz-->12/2 CZ8745 宝安 → 胶东（已出票）✓</b><!--pnid:SYxdadzjXfwcNZljTEonRl--> 13:55–16:55<small><!--pnid:59wKngtIrzdxKJBIV1mK5L--><!--pnid:cz8745TodoSP01--><!--pnid:Jnpxc2A9nafVnfKysJQuap-->实付 ¥840（票面 ¥650 + 190 税费）｜11/17 锁定，认准实际承运 CZ8745、别买共享号；16:55 落地当晚不排硬行程</small></span></label>
+<div class="grp"><!--pnid:DDaHhgrmg0997GuZQ5ZKGX-->已结案（1）</div>
+  <label class="ck"><input checked type="checkbox"><span><b><!--pnid:KkLtJyuhLmkVxneJLbN9zs-->11/15 18:00 FES 单票第二轮：没抢到，已结案 ✓</b><small><!--pnid:CWg3JATv4coUzVY2ClK9oy-->白天展区确定不去，28 号白天整段留白；不用再刷会员购、别买黄牛，17:30 进场不变</small></span></label>
+<div class="grp"><!--pnid:IzGnSYJmslaN97fRgFlUYJ-->接下来要订（1）</div>
+  <label class="ck"><input type="checkbox"><span><b><!--pnid:5mQ6GJ5L95al2XNSIGBuNT-->订 12/6 青岛北 → 北京南 高铁</b><!--pnid:Gu3g2caGCwtrxZTMEH1odc--> 13:30 前后<small><!--pnid:NR7001wyMQVyWwKuJKZ0CF-->¥399｜11/22（周日）09:45 开售（青岛北起售时间），开售即抢；提前把乘车人加进 12306，没票立刻候补</small></span></label>
+<div class="grp"><!--pnid:84HN7L2dwCK2B0cFG1h9ij-->出发前 / 到时候（2）</div>
+  <label class="ck"><input type="checkbox"><span><b><!--pnid:0wvPU4E1ZqghgC6oJKeOCR-->11/29 早上看一眼航班动态 + 提前值机</b><small><!--pnid:1DYRQAgOG0bKz56UngBs1g-->深航 App / 航旅纵横查准点情况；10:50 起飞，09:40 到萧山 T3 就够。想连座就提前选座，别等到机场</small></span></label>
+  <label class="ck"><input type="checkbox"><span><b><!--pnid:Irou5pRwX4lbolmVqjLUIn-->身份证原件 + B 站 App 电子票</b><small><!--pnid:jfUYfAlqcdZ2rG8hMGM2Tf-->截图无效；扫证 + 人脸核验，人证不符直接拦在门口</small></span></label>
+</div>
+
+<div class="sec" id="budget"><h2><!--pnid:iSSiqjosDJwSgBV3ppO50g-->预算粗算</h2><small><!--pnid:7FykDsQM2xaxKGkYHFXV2F-->11/14–15 实价重算 · 机票含 11/5 起上调的机建 + 燃油 · 深圳青岛自排部分只给量级</small></div>
+<div class="compare" style="margin-bottom:0">
+  <table>
+    <tr><th><!--pnid:sqoGVl3cO77gt1A64BDm69-->项目</th><th><!--pnid:j5kWHoyd1Xk2Y8tQJUiaFu-->金额</th><th><!--pnid:n1Y2OvfXUEU22MR9N1nZEk-->说明</th></tr>
+    <tr><td><!--pnid:r07GE6tVJ7GTBRfeHt3b1o-->ZLIVE 单票（已付）</td><td><!--pnid:U7EfvNXHz0XEsmwuPBv5S0-->¥598</td><td><!--pnid:5FrWLXC3aEWdfsxoBXqsyu-->普通票档，实付 ¥598（11/15 确认）；原套票 596 已不适用</td></tr>
+    <tr><td><!--pnid:vBK0YyjDbIor1xm5NNgs1Q-->11/28 北京→杭州（已付）</td><td><b><!--pnid:igtifmYQ6Gpz48onCDZNj8-->¥710</b> <span class="tag ok"><!--pnid:lbCv21HEZX2iabTNIbqLKw-->已订</span></td><td><!--pnid:kmrBPy7Ylapoh9xAXa6SHg-->GJ8888 票面 ¥520 + 机建 50 + 燃油 140；已出票</td></tr>
+    <tr><td><!--pnid:y2M0vUKF4OZVW1QZW3SO2z-->11/29 杭州→深圳（已付）</td><td><b><!--pnid:WekPpsaCNCwzC2oSTuPClB-->¥760</b> <span class="tag ok"><!--pnid:NVqi2gKop7E1Tc5bN6ee56-->已订</span></td><td><!--pnid:S1wOBM5DKCtqUhPS6yG5eQ-->ZH9882 已出票：实付 ¥760（含机建 50 + 燃油 140，倒推票面 ¥570）；11/15 低位锁价，不再比价</td></tr>
+    <tr><td><!--pnid:2rEYNrBXRv3fho0M2ljvVi-->12/2 深圳→青岛（已付）</td><td><b><!--pnid:sAYo3MF8CSEgWuCoku6B9W-->¥840</b> <span class="tag ok"><!--pnid:APa6NtUVClsZPXCQWjQSC4-->已订</span></td><td><!--pnid:ySyPNStTg3eUHNHl4oqO4K-->CZ8745 13:55 票面 ¥650 +190 = 实付 ¥840；11/17 锁定，不再比价</td></tr>
+    <tr><td><!--pnid:brWTwVpz7BDYc8VLYvHOAa-->高铁回京</td><td><!--pnid:cWV5eYu0X9KQgwhhhRSh3U-->¥399</td><td><!--pnid:gd9VW7CgwGd2owZaYL7U0p-->青岛北→北京南 二等座，无机建燃油；11/22（周日）09:45 开售</td></tr>
+    <tr><td><!--pnid:xJhDL02umvgakfsRDJJugf-->杭州 1 晚（已付）</td><td><b><!--pnid:7XGTtIuAPNNFFrDBAi2t4s-->¥200 以内</b> <span class="tag ok"><!--pnid:HyfgQiytLe1sUs5NWHx0ne-->已订</span></td><td><!--pnid:fpLsGkRZLIAoYFKAJwQqsr-->曼居·萧山机场店；会场店 11/28 实价已到 ¥545，这单订得对</td></tr>
+    <tr><td><!--pnid:2QVMEnrLjLMsmoR1kH77JE-->深圳 3 晚</td><td><b><!--pnid:qFwXIPKZ1cBL4YLtoGBMJj-->¥900–1950</b></td><td><!--pnid:CurUpjHvDhu82hr3cPKUVo-->11/23 实价：西丽/留仙洞 汉庭全季 ¥280–400/晚、亚朵 ¥490–650/晚；3 晚约 ¥900–1950</td></tr>
+    <tr><td><!--pnid:pcJ66zGXrgG19tcWG3ruVu-->青岛 4 晚 + 吃行</td><td><!--pnid:4DPqtAMDS9x2wwUp8HBabq-->¥1200–1800</td><td><!--pnid:v0CLHs27Cd33ZfFsIsK0Pt-->你自排，参考量级</td></tr>
+    <tr><td><b><!--pnid:fmUteiQ5xQDbOCCIru4aAC-->合计</b></td><td><b><!--pnid:djRpntlg8Lzsol5oPjWeMX-->¥5,700–7,700</b></td><td><!--pnid:7QTR2f9H484GD4XXoXMcEU-->已付约 ¥3,110（ZLIVE ¥598、GJ8888 ¥710、ZH9882 ¥760、12/2 CZ8745 ¥840、杭州酒店按 ¥200 上限计）；<b><!--pnid:Goy17AGj2U1GhpFTOLPfWH-->尚未支出约 ¥2,600–4,600</b></td></tr>
+  </table>
+  <div style="margin:12px 0 0; padding:12px 14px; border-radius:10px; background:#f6f1e7; color:#6b5f4e; font-size:13px; line-height:1.7">
+    <b><!--pnid:fEkCbpMYJDIUL0vQ4zFdCl-->税费口径（11/9 核实）：</b><!--pnid:yHtVuzQWD3OVIN1zCw0J0k-->国内航线燃油附加费自 <b><!--pnid:C5ykdlsKji9n8SBqo7jH6c-->2026/11/5 零时起</b><!--pnid:KQB5KtGKEDRhmym9G61nWg--> 上调——800 公里（含）以下每段 ¥80、<b><!--pnid:0RV6QvVhrAmIACv5lHGRBM-->800 公里以上每段 ¥140</b><!--pnid:RcESteYvYmmG2jTCx6Eg0r-->，机场建设费仍是 ¥50/段。所以北京→杭州、杭州→深圳、深圳→青岛这三段，每段在票面价之外要多付 <b><!--pnid:dnLDs9Ws0HfBOos4nLnrX5-->¥190</b><!--pnid:RvMpxFk3g34EvOCRmj8FGh-->，三段共 <b><!--pnid:j83mZYKvXmr9q0fo4oIeup-->¥570</b><!--pnid:kY9a1DXI0QE0TN7KXoaYi3-->。页面此前列的 ¥520 / ¥570 / ¥600 都是平台列表页的<b><!--pnid:QKGt0Oje3vqRlNWIy6AkSn-->票面价</b><!--pnid:VcbYrkmbkS61kZG7EKjr6w-->，没含这两项。核对订单时看「票价 / 机建 / 燃油」三行拆开的总数即可。
+  </div>
+</div>
+
+<div class="sec" id="pack"><h2><!--pnid:BY8l15NtrYeT59eFDKEScs-->打包清单</h2><small><!--pnid:YuF4px3VzQhSz2pvcbInYu-->从 24℃ 到 0℃，还要熬到 22:00</small></div>
+<div class="list">
+  <label class="ck"><input type="checkbox"><span><b><!--pnid:bcmZZLVu2IMwNW0ap3GdzA-->身份证（购票时那张）</b><small><!--pnid:Ot9XneknZL7dmiEcc1WsWl-->人脸核验用，别塞托运箱</small></span></label>
+  <label class="ck"><input type="checkbox"><span><b><!--pnid:KnKxiV6izDyyNgtGTlVyU6-->手机 + B 站 App 保持登录</b><small><!--pnid:o3N3OJkHSFsDDcfzydmAYN-->电子票要在订单中心现开，<b><!--pnid:9RxgJK0FLAi3c6zmu0bpLM-->截图进不去</b><!--pnid:0FR2rHKJaG26I8nGaQ3ob9-->；场馆人多，提前把订单页找好</small></span></label>
+  <label class="ck"><input type="checkbox"><span><b><!--pnid:kPEluNg7Iqd377v4bMsvNB-->折叠购物袋 / 硬壳文件袋</b><small><!--pnid:DEoy5HpMawbBCyZIZVbSns-->入场赠品 5 件（镭射票、贴纸、应援棒、购物袋、兑换卡），普通口袋装不下；镭射票防折</small></span></label>
+  <label class="ck"><input type="checkbox"><span><b><!--pnid:3IWl7OK8CXdjnOgLCk5kIv-->充电宝 + 长线</b><small><!--pnid:9URHsgaUsmjFtqTIzONCzo-->全程录 + 扫码，一块肯定不够；馆内插座难找。<b><!--pnid:QU6TDMia3o75xj5i0dvRfb-->小米原装线不支持充电宝</b><!--pnid:QQgksVnczDYKjoF0aXa7lQ-->，带一根别的 C 口/USB 线备用</small></span></label>
+  <label class="ck"><input type="checkbox"><span><b><!--pnid:Fuz6BlDOrRPmUMmjTQUzJN-->最舒服的那双鞋</b><small><!--pnid:mzOnUsjoFuPAvD8BNu1sbu-->17:30–22:00 四个半小时，大部分时间站着或跟着唱；白天已留白，不用再准备逛展的体力</small></span></label>
+  <label class="ck"><input type="checkbox"><span><b><!--pnid:Ybgh37819VU4k7h0bHgNAF-->出发前一晚清手机存储</b><small><!--pnid:HCqbP89vxwTvG9xrwAbqFM-->ZLIVE 要录 2 个半小时，视频很占空间；应援棒是内置电池款、17:30 进场才领，5 号电池不用带（11/9 更正）</small></span></label>
+  <label class="ck"><input type="checkbox"><span><b><!--pnid:zkrB8OJz8LiDzHVBStVsgu-->羽绒服 / 厚冲锋衣</b><small><!--pnid:REDnURl7A844rYDaMljvv2-->12/2 深圳飞青岛，随身带上机；28 号晚上散场也只有 8℃ 左右</small></span></label>
+  <label class="ck"><input type="checkbox"><span><b><!--pnid:aIrrLM1GnCHbPa9OSL3ovS-->帽子 + 围巾 + 手套</b><small><!--pnid:MN98l4CPiOcwROMHZt1ifc-->青岛海边风是横着吹的</small></span></label>
+</div>
+
+<div class="warnbox" id="rules">
+  <b><!--pnid:cNFODuLT6PZPUIx5g1OPqd-->五个必须知道的坑（按新票情重写）</b>
+  <ul>
+    <li><b><!--pnid:Gd4Zan3JOJFKsxrPfQvYSC-->FES 单票没抢到，白天展区确定进不去。</b><!--pnid:Qd0SYEt2EaR3v42IW1DKa0-->白天 4/5/6 号馆、见面会、同人区、现场贩售区都不在票权里；15:00 硬线作废，唯一要赶的是 <b><!--pnid:mifaAgBFxhnZw08M5UeiX7-->17:30 进场</b><!--pnid:8F4iE1LpJghrJnNavWk35O-->。别再为「万一捡到票」预留白天时间。</li>
+    <li><b><!--pnid:U9IFcBCJy03RQKJrMwabPc-->电子票截图无效。</b><!--pnid:PwNxtfaip8QQaSyGDdCqDD-->必须在 B 站 App 订单中心打开检票，配身份证原件 + 人脸核验；单场票单日 1 次入场，进场后别出馆。</li>
+    <li><b><!--pnid:EPgsCyOpH0rDkKos7vjbuq-->周边你暂时不买，规则留档。</b><!--pnid:hnVp8BX3b4jxBO5erSVE7Y-->ZLIVE 限定周边不设线下售卖，只能会员购线上买、凭场次到 6 号馆领；FES 周边 12/4 20:00 线上通贩。想买时再看官方情报区细则，现在不用为「单票能否进 6 号馆领」去问客服。</li>
+    <li><b><!--pnid:tYlS6WvjYJ4WWUKUpkWB04-->座位对号入座，不用抢站位。</b><!--pnid:ZfI5r1OKZeF3pBSCJzCR26-->16:30 到东登录厅已经很从容，别为占位提前两小时罚站。</li>
+    <li><b><!--pnid:21EDXtOM7Dvyr0waEpSHQJ-->22:00 才收场。</b><!--pnid:L0KzSQPrAx4ILFLW5dsawV-->你住机场片区，先看一眼 1 号线机场段末班，赶不上就打车 15 分钟 ¥30–40，别在馆外几百人的队伍里排。</li>
+  </ul>
+</div>
+
+<footer><!--pnid:O34Eu3d2k7c8TsxJ7SlYgw-->
+  票务、场馆与周边规则核对自绝区零官方公告及哔哩哔哩会员购活动页（11/14 版）<br><!--pnid:RXG6dSCDZo3hTxrYRtXwKs-->
+  11/15 18:00 FES 单票第二轮未抢到，已结案；11/28 ZLIVE 普通票（¥598）、GJ8888（实付 ¥710）、11/29 ZH9882（实付 ¥760）、12/2 CZ8745（票面 ¥650，实付 ¥840）金额已确认；其余机票酒店为 11/14–15 及 11/23 挂牌，浮动以下单时为准 · 顶部导航可跳到各区块 · 气温为往年同期参考值 · 导航链接跳转高德地图，手机上打开
+</footer>
+
+</div>
+
+<script>
+  document.querySelectorAll('.nav').forEach(function(a){
+    var kw = a.dataset.kw, city = a.dataset.city || '';
+    a.href = 'https://uri.amap.com/search?keyword=' + encodeURIComponent(kw)
+           + '&city=' + encodeURIComponent(city)
+           + '&src=wbtrip&callnative=0';
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
+  document.querySelectorAll('.ck input').forEach(function(b, i){
+    var key = 'trip2.0.ck.v11.' + i;
+    var saved = localStorage.getItem(key);
+    if (saved === '1') b.checked = true;
+    else if (saved === '0') b.checked = false;
+    b.addEventListener('change', function(){
+      localStorage.setItem(key, b.checked ? '1' : '0');
+    });
+  });
+
+  // FES 补票倒计时已移除：11/15 18:00 这轮没抢到，已结案，改由上方结案卡静态展示。
+</script>
+</body>
+</html>
