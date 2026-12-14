@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<script src="./qrcode.min.js"></script>
 <script>
   tailwind.config = {
     theme: {
@@ -52,6 +53,9 @@
   .fade-up{ opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
   .fade-up.in{ opacity:1; transform:translateY(0); }
   .mono{ font-family:'JetBrains Mono',monospace; }
+  .qr-box{ width:184px; height:184px; padding:9px; border-radius:14px; background:#fff; display:grid; place-items:center; }
+  .qr-box img, .qr-box canvas{ display:block; }
+  .qr-box--empty{ background:rgba(255,255,255,.03); border:1px dashed rgba(255,255,255,.16); }
 </style>
 </head>
 <body class="min-h-screen">
@@ -97,6 +101,50 @@
       </a>
     </div>
     <p class="mono text-[11px] text-slate-600 mt-4">Android 8.0+ · 安装时请允许「未知来源」</p>
+  </section>
+
+  <!-- 扫码下载 -->
+  <section class="fade-up pt-14 md:pt-20">
+    <div class="glass-panel rounded-3xl p-6 md:p-10">
+      <div class="text-center mb-8">
+        <p class="mono text-xs text-leaf mb-2">// SCAN TO DOWNLOAD</p>
+        <h2 class="font-display text-xl md:text-2xl font-bold text-white">扫码下载</h2>
+        <p class="text-xs text-slate-500 mt-2">用手机扫码安装，或直接点击下方按钮下载</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+
+        <!-- Android -->
+        <div class="rounded-2xl border border-leaf/30 bg-leaf/5 p-6 text-center">
+          <div class="inline-flex items-center gap-2 font-bold text-white text-sm mb-4">
+            <i class="fa-brands fa-android text-leaf text-lg"></i> Android
+          </div>
+          <div id="qr-android" class="qr-box mx-auto mb-4" aria-label="Android 下载二维码"></div>
+          <p class="mono text-[11px] text-slate-400 mb-4">v0.27.0 · Android 8.0+</p>
+          <a href="./xingji-trace-v0.27.0.apk" download
+             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-leaf hover:bg-emerald-500 text-white text-xs font-bold transition-colors">
+            <i class="fa-solid fa-download"></i> 直接下载 APK
+          </a>
+        </div>
+
+        <!-- iOS -->
+        <div class="rounded-2xl border border-white/10 bg-white/[.02] p-6 text-center">
+          <div class="inline-flex items-center gap-2 font-bold text-white text-sm mb-4">
+            <i class="fa-brands fa-apple text-slate-300 text-lg"></i> iOS
+          </div>
+          <div class="qr-box qr-box--empty mx-auto mb-4 grid place-items-center text-center">
+            <div>
+              <i class="fa-solid fa-hourglass-half text-2xl text-slate-600 mb-2"></i>
+              <p class="text-xs text-slate-500">敬请期待</p>
+            </div>
+          </div>
+          <p class="mono text-[11px] text-slate-600 mb-4">App Store 版本筹备中</p>
+          <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-500 text-xs font-bold cursor-not-allowed">
+            <i class="fa-brands fa-apple"></i> 敬请期待
+          </span>
+        </div>
+
+      </div>
+    </div>
   </section>
 
   <!-- 功能亮点 -->
@@ -206,21 +254,6 @@
     </div>
   </section>
 
-  <!-- 下载 CTA -->
-  <section class="fade-up pt-20 md:pt-24">
-    <div class="glass-panel rounded-3xl p-8 md:p-12 text-center relative overflow-hidden">
-      <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-leaf/10 blur-3xl"></div>
-      <i class="fa-solid fa-download text-3xl text-leaf mb-5"></i>
-      <h2 class="font-display text-2xl md:text-3xl font-bold text-white mb-3">带上行迹，出发吧</h2>
-      <p class="text-sm text-slate-400 mb-7">把每一段旅途，都变成可以回看、可以分享的故事。</p>
-      <a href="./xingji-trace-v0.27.0.apk" download
-         class="btn-glow inline-flex items-center gap-2.5 px-9 py-4 rounded-2xl bg-leaf hover:bg-emerald-500 text-white font-bold text-sm">
-        <i class="fa-solid fa-download"></i> 下载 APK · v0.27.0
-      </a>
-      <p class="mono text-[11px] text-slate-600 mt-5">文件约 3 MB · 适用于 Android 8.0 及以上</p>
-    </div>
-  </section>
-
 </main>
 
 <footer class="relative z-10 border-t border-white/5 py-8 text-center">
@@ -233,6 +266,25 @@
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0.08 });
   document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+
+  // Android 下载二维码
+  const apkUrl = new URL('./xingji-trace-v0.27.0.apk', location.href).href;
+  const qrAndroid = document.getElementById('qr-android');
+  if (qrAndroid) {
+    if (window.QRCode) {
+      new QRCode(qrAndroid, {
+        text: apkUrl,
+        width: 164,
+        height: 164,
+        colorDark: '#0b1220',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    } else {
+      qrAndroid.innerHTML = '<p class="text-[10px] leading-snug text-slate-600 break-all px-2"></p>';
+      qrAndroid.firstChild.textContent = apkUrl;
+    }
+  }
 </script>
 </body>
 </html>
