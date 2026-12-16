@@ -69,7 +69,7 @@
     <i class="fa-solid fa-arrow-left text-sm"></i>
     <span class="text-sm mono">返回数字枢纽</span>
   </a>
-  <span class="mono text-[11px] text-leaf border border-leaf/30 px-2.5 py-1 rounded-full">v0.27.0 · Android</span>
+  <span class="mono text-[11px] text-leaf border border-leaf/30 px-2.5 py-1 rounded-full">v0.28.1 · Android</span>
 </header>
 
 <main class="relative z-10 max-w-6xl mx-auto px-5 pb-24">
@@ -91,16 +91,27 @@
       <span class="text-slate-600 text-xs">AI 排版与语音转文字为可选功能，需在设置里自配 OpenAI 兼容接口。</span>
     </p>
     <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-      <a href="./xingji-trace-v0.27.0.apk" download
+      <a href="./xingji-trace-v0.28.1.apk" download
          class="btn-glow inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-leaf hover:bg-emerald-500 text-white font-bold text-sm">
-        <i class="fa-solid fa-download"></i> 下载 APK · v0.27.0
+        <i class="fa-solid fa-download"></i> 下载 APK · v0.28.1
       </a>
       <a href="#features"
          class="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 font-semibold text-sm transition-colors">
         了解功能 <i class="fa-solid fa-arrow-down"></i>
       </a>
     </div>
-    <p class="mono text-[11px] text-slate-600 mt-4">Android 8.0+ · 安装时请允许「未知来源」</p>
+    <p class="mono text-[11px] text-slate-600 mt-4">Android 8.0+ · 3.02 MiB · 可直接覆盖本站 v0.27.0</p>
+  </section>
+
+  <section class="max-w-3xl mx-auto px-6 pb-10" aria-labelledby="whats-new">
+    <div class="glass-panel rounded-2xl p-6">
+      <h2 id="whats-new" class="font-display font-bold text-white mb-3">v0.28.1 更新内容</h2>
+      <ul class="text-sm text-slate-300 space-y-2 leading-relaxed">
+        <li>旅行手帐首页常驻拍照、录像和文字入口，点最近记录就能看详情。</li>
+        <li>素材和游记都能搜索。查看详情再返回，会保留搜索条件。</li>
+        <li>修复文字分享无响应和筛选后仍选中隐藏素材的问题。删除素材时，保留游记或封面仍在使用的媒体文件。</li>
+      </ul>
+    </div>
   </section>
 
   <!-- 扫码下载 -->
@@ -119,8 +130,8 @@
             <i class="fa-brands fa-android text-leaf text-lg"></i> Android
           </div>
           <div id="qr-android" class="qr-box mx-auto mb-4" aria-label="Android 下载二维码"></div>
-          <p class="mono text-[11px] text-slate-400 mb-4">v0.27.0 · Android 8.0+</p>
-          <a href="./xingji-trace-v0.27.0.apk" download
+          <p class="mono text-[11px] text-slate-400 mb-4">v0.28.1 · Android 8.0+</p>
+          <a href="./xingji-trace-v0.28.1.apk" download
              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-leaf hover:bg-emerald-500 text-white text-xs font-bold transition-colors">
             <i class="fa-solid fa-download"></i> 直接下载 APK
           </a>
@@ -166,7 +177,7 @@
       <div class="feat-card glass-panel rounded-2xl p-5">
         <div class="w-11 h-11 rounded-xl bg-leaf/15 border border-leaf/30 grid place-items-center text-leaf text-lg mb-4"><i class="fa-solid fa-images"></i></div>
         <h3 class="font-bold text-white text-sm mb-1.5">素材时间轴</h3>
-        <p class="text-xs text-slate-400 leading-relaxed">素材按时间轴排列，记录详情可编辑，可移动归档、批量删除。</p>
+        <p class="text-xs text-slate-400 leading-relaxed">按文字、地点、标签或日期搜索素材，按旅行和类型筛选，支持批量整理。</p>
       </div>
 
       <div class="feat-card glass-panel rounded-2xl p-5">
@@ -178,7 +189,7 @@
       <div class="feat-card glass-panel rounded-2xl p-5">
         <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-400/30 grid place-items-center text-amber-300 text-lg mb-4"><i class="fa-solid fa-book-open-reader"></i></div>
         <h3 class="font-bold text-white text-sm mb-1.5">游记创作</h3>
-        <p class="text-xs text-slate-400 leading-relaxed">创建、套模板、编辑、预览游记，按编辑时间/创建/日期/标题排序。</p>
+        <p class="text-xs text-slate-400 leading-relaxed">用模板创建、编辑和预览游记，按标题、地点或日期查找草稿和作品。</p>
       </div>
 
       <div class="feat-card glass-panel rounded-2xl p-5">
@@ -268,7 +279,7 @@
   document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
 
   // Android 下载二维码
-  const apkUrl = new URL('./xingji-trace-v0.27.0.apk', location.href).href;
+  const apkUrl = new URL('./xingji-trace-v0.28.1.apk', location.href).href;
   const qrAndroid = document.getElementById('qr-android');
   if (qrAndroid) {
     if (window.QRCode) {
